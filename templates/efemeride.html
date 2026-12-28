@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+    color: {{TEXTO}};
+  }
+  .canvas {
+    width: 1080px;
+    height: 1350px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background:
+      radial-gradient(circle at 12px 12px, rgba(255,255,255,0.16) 2px, transparent 2.5px) 0 0 / 26px 26px,
+      radial-gradient(circle at 22% 30%, rgba(255,214,0,0.34) 0%, transparent 40%),
+      linear-gradient(155deg, {{PRIMARIO_OSCURO}} 0%, {{PRIMARIO}} 52%, {{PRIMARIO_MEDIO}} 100%);
+  }
+  .top-bar {
+    padding: 34px 48px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo-circle {
+    width: 86px; height: 86px; border-radius: 20px;
+    background: {{AZUL}}; border: 4px solid #FFFFFF;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(28,51,107,0.34);
+    flex-shrink: 0;
+  }
+  .logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-name {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 38px; font-weight: 700; color: #FFFFFF; line-height: 1;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.26);
+  }
+  .brand-sub {
+    font-size: 16px; color: #FFFFFF; background: {{AZUL}};
+    display: inline-block; padding: 4px 14px; border-radius: 999px;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; font-weight: 700;
+  }
+  .ejemplo-banner {
+    {{MOSTRAR_EJEMPLO}}
+    position: absolute;
+    top: 22px; right: -54px;
+    background: {{DESTACADO}}; color: #FFFFFF;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-weight: 700; font-size: 19px; letter-spacing: 2px;
+    padding: 8px 68px; transform: rotate(35deg);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3); z-index: 30; text-transform: uppercase;
+  }
+  .top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .pill-date {
+    background: rgba(47,80,160,0.92); border: 2.5px solid #FFFFFF; color: #FFFFFF;
+    padding: 9px 20px; border-radius: 999px; font-size: 18px; font-weight: 700;
+  }
+  .sticker-top {
+    background: {{ACENTO}}; color: {{AZUL}};
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 20px; font-weight: 700; text-transform: uppercase;
+    padding: 9px 18px; border-radius: 14px; border: 3.5px solid {{AZUL}};
+    transform: rotate(5deg); box-shadow: 0 6px 14px rgba(0,0,0,0.28);
+  }
+
+  .body {
+    flex: 1;
+    padding: 10px 48px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  /* HERO EFEMÉRIDE + BOLILLA PRINCIPAL */
+  .hero-card {
+    background: #FFFFFF;
+    border-radius: 30px;
+    padding: 24px 30px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border: 5px solid {{AZUL}};
+    box-shadow: 0 14px 30px rgba(0,0,150,0.26);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-sunburst {
+    position: relative;
+    width: 222px;
+    height: 222px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .burst-bg {
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255,214,0,0.34) 0deg 12deg,
+      rgba(80,190,0,0.12) 12deg 24deg
+    );
+  }
+  .hero-ball {
+    position: relative;
+    width: 206px;
+    height: 206px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 28% 22%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.25) 18%, transparent 36%),
+      radial-gradient(circle at 50% 56%, #FFF2A6 0%, {{ACENTO}} 58%, #D49A00 100%);
+    border: 8px solid {{AZUL}};
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 24px rgba(0,0,150,0.30), inset 0 -10px 14px rgba(0,0,0,0.16);
+  }
+  .hero-ball-kicker {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 15px; font-weight: 700; color: {{AZUL}};
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .hero-ball-num {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 102px; font-weight: 700; color: {{AZUL}}; line-height: 0.88;
+  }
+  .hero-ball-sueno {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 17px; font-weight: 700; color: #5C3D00;
+    text-transform: uppercase; margin-top: 3px;
+    max-width: 170px; text-align: center; line-height: 1.06;
+  }
+  .hero-info { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .hero-tag {
+    display: inline-block; width: fit-content;
+    background: {{DESTACADO}}; color: #FFFFFF;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 17px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 999px;
+  }
+  .hero-title {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 46px; font-weight: 700; color: {{AZUL}}; line-height: 1.02;
+    text-transform: uppercase;
+  }
+  .hero-desc {
+    font-size: 22px; color: #244024; line-height: 1.32; font-weight: 600;
+  }
+  .hero-motivo {
+    background: #E7F9D6; border-left: 6px solid {{PRIMARIO}};
+    padding: 7px 14px; border-radius: 10px;
+    font-size: 18px; color: {{PRIMARIO_OSCURO}}; font-weight: 700; width: fit-content;
+  }
+
+  /* SECCIÓN PÁLPITOS */
+  .sec-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .sec-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: {{AZUL}}; color: {{ACENTO_CLARO}};
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 21px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 7px 20px; border-radius: 999px; border: 2px solid {{ACENTO}};
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+  }
+  .sec-hint {
+    font-size: 18px; color: #FFFFFF; font-weight: 700;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+  .palpitos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .p-card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 16px 14px 14px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border: 4px solid {{AZUL}};
+    box-shadow: 0 10px 20px rgba(0,0,150,0.18);
+  }
+  .p-ball {
+    width: 96px; height: 96px; border-radius: 50%; flex-shrink: 0;
+    background:
+      radial-gradient(circle at 28% 24%, rgba(255,255,255,0.5) 0%, transparent 32%),
+      linear-gradient(145deg, {{PRIMARIO_MEDIO}}, {{PRIMARIO_OSCURO}});
+    border: 4.5px solid {{AZUL}};
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 48px; font-weight: 700; color: #FFFFFF;
+    box-shadow: 0 6px 14px rgba(0,0,150,0.22);
+    text-shadow: 0 2px 5px rgba(0,0,0,0.25);
+  }
+  .p-info { display: flex; flex-direction: column; gap: 5px; }
+  .p-tag {
+    display: inline-block; width: fit-content;
+    background: {{ACENTO}}; color: {{AZUL}};
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .p-sueno {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 25px; font-weight: 700; color: {{AZUL}}; line-height: 1.08;
+  }
+
+  /* FAVORITOS EN 3 Y 4 CIFRAS */
+  .cifras-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .c-card {
+    background: linear-gradient(180deg, {{AZUL_MEDIO}} 0%, {{AZUL}} 60%, {{AZUL_OSCURO}} 100%);
+    border-radius: 22px;
+    padding: 16px 12px 14px;
+    text-align: center;
+    border: 4px solid {{ACENTO}};
+    box-shadow: 0 10px 20px rgba(0,0,150,0.24);
+  }
+  .c-num {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-size: 56px; font-weight: 700; letter-spacing: 3px;
+    color: #A6F07E; line-height: 1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+  }
+  .c-tipo {
+    margin-top: 6px;
+    font-size: 16px; color: {{ACENTO_CLARO}}; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1.2px;
+  }
+
+  /* REDOBLONAS */
+  .redo-row {
+    background: rgba(255,255,255,0.96);
+    border-radius: 22px;
+    padding: 15px 26px;
+    border: 4px solid {{AZUL}};
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-shadow: 0 8px 18px rgba(0,0,150,0.16);
+  }
+  .redo-label {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 24px; font-weight: 700; color: {{AZUL}}; text-transform: uppercase;
+    letter-spacing: 1px; white-space: nowrap;
+  }
+  .redo-chips { display: flex; gap: 14px; flex-wrap: nowrap; }
+  .redo-chip {
+    background: linear-gradient(180deg, {{ACENTO_CLARO}} 0%, {{ACENTO}} 100%);
+    color: {{AZUL}};
+    border: 3px solid {{AZUL}};
+    border-radius: 999px;
+    padding: 8px 22px;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 26px; font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .turnos-strip {
+    background: rgba(47,80,160,0.22);
+    border: 2.5px dashed rgba(255,255,255,0.72);
+    border-radius: 18px;
+    padding: 13px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #FFFFFF;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.28);
+  }
+  .turnos-strip span {
+    background: rgba(47,80,160,0.92);
+    border: 1.5px solid #FFFFFF;
+    color: #FFFFFF;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  /* CTA FINAL */
+  .cta-banner {
+    background: linear-gradient(135deg, {{AZUL_OSCURO}} 0%, {{AZUL}} 100%);
+    border: 4px solid {{ACENTO}};
+    border-radius: 24px;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+  }
+  .cta-left { color: #FFFFFF; }
+  .cta-q {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 29px; font-weight: 700; color: {{ACENTO_CLARO}}; line-height: 1.08;
+  }
+  .cta-s { font-size: 20px; color: #FFFFFF; margin-top: 4px; font-weight: 600; }
+  .cta-btn {
+    background: {{PRIMARIO}};
+    color: #FFFFFF;
+    border: 3.5px solid #FFFFFF;
+    border-radius: 16px;
+    padding: 13px 22px;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 23px; font-weight: 700; text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  }
+
+  .footer {
+    background: {{AZUL_OSCURO}};
+    color: #FFFFFF;
+    padding: 20px 48px 18px;
+    border-top: 8px solid {{ACENTO}};
+  }
+  .contact-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 22px; font-weight: 700; margin-bottom: 10px;
+  }
+  .contact-item { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: {{PRIMARIO_MEDIO}}; display: inline-block; }
+  .legal {
+    font-size: 16px; color: #C7D4FF; text-align: center; letter-spacing: 0.4px;
+    padding-top: 9px; border-top: 1px solid rgba(255,255,255,0.18); font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="ejemplo-banner">Ejemplo</div>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="logo-circle">
+          <img src="{{LOGO_URI}}" alt="{{AGENCIA_NOMBRE}}">
+        </div>
+        <div>
+          <div class="brand-name">{{AGENCIA_NOMBRE}}</div>
+          <div class="brand-sub">{{AGENCIA_SUBTITULO}}</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="pill-date">{{FECHA_ETIQUETA}}</div>
+        <div class="sticker-top">¡Jugá hoy!</div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div class="hero-card">
+        <div class="hero-sunburst">
+          <div class="burst-bg"></div>
+          <div class="hero-ball">
+            <div class="hero-ball-kicker">Hoy sale</div>
+            <div class="hero-ball-num">{{NUMERO_PRINCIPAL}}</div>
+            <div class="hero-ball-sueno">{{SUENO_PRINCIPAL}}</div>
+          </div>
+        </div>
+        <div class="hero-info">
+          <div class="hero-tag">★ Efeméride del día ★</div>
+          <div class="hero-title">{{TITULO}}</div>
+          <div class="hero-desc">{{DESCRIPCION}}</div>
+          <div class="hero-motivo">{{MOTIVO}}</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-bar">
+          <div class="sec-pill">🔥 Pálpitos del día</div>
+          <div class="sec-hint">¡Para jugar en los 5 turnos!</div>
+        </div>
+        <div class="palpitos-grid">
+          {{BLOQUE_PALPITOS}}
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-bar">
+          <div class="sec-pill">🎯 Favoritos en 3 y 4 cifras</div>
+          <div class="sec-hint">A la cabeza, a los 5 y a los 10</div>
+        </div>
+        <div class="cifras-grid">
+          {{BLOQUE_CIFRAS}}
+        </div>
+      </div>
+
+      <div class="redo-row">
+        <div class="redo-label">⚡ Redoblonas:</div>
+        <div class="redo-chips">
+          {{BLOQUE_REDOBLONAS}}
+        </div>
+      </div>
+
+      <div class="turnos-strip">
+        {{BLOQUE_TURNOS}}
+      </div>
+
+      <div class="cta-banner">
+        <div class="cta-left">
+          <div class="cta-q">{{PREGUNTA}}</div>
+          <div class="cta-s">{{CTA}}</div>
+        </div>
+        <div class="cta-btn">¡Te esperamos!</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="contact-row">
+        <div class="contact-item"><span class="dot"></span><span>{{AGENCIA_DIRECCION}}, {{AGENCIA_LOCALIDAD}}</span></div>
+        <div class="contact-item"><span class="dot"></span><span>{{AGENCIA_HORARIO}}</span></div>
+        <div class="contact-item"><span class="dot"></span><span>Tel: {{AGENCIA_TELEFONO}}</span></div>
+      </div>
+      <div class="legal">{{JUEGO_RESPONSABLE}}</div>
+    </div>
+  </div>
+</body>
+</html>

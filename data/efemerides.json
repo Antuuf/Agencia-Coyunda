@@ -1,0 +1,546 @@
+{
+  "por_fecha": {
+    "01-01": {
+      "titulo": "¡Feliz Año Nuevo!",
+      "descripcion": "Arrancamos un nuevo año juntos en La Coyunda 2607. ¡Que sobren motivos para festejar y mucha suerte!",
+      "numero": "01",
+      "motivo": "Primer día del año · Energía nueva",
+      "palpitos": [
+        { "numero": "31", "tag": "Caliente" },
+        { "numero": "32", "tag": "Favorito" },
+        { "numero": "27", "tag": "Cábala" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2027", "tipo": "4 cifras" },
+        { "numero": "0101", "tipo": "4 cifras" },
+        { "numero": "127", "tipo": "3 cifras" },
+        { "numero": "032", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["01 con 32", "27 con 31", "01 con 27"],
+      "cta": "¡Empezá el año con suerte en La Coyunda 2607!",
+      "pregunta": "¿Con qué número abrís el año?"
+    },
+    "01-06": {
+      "titulo": "Día de Reyes Magos",
+      "descripcion": "Noche de regalos, ilusión y buenos deseos para toda la familia en Ituzaingó.",
+      "numero": "06",
+      "motivo": "Cábala del 6 de enero · Día de Reyes",
+      "palpitos": [
+        { "numero": "03", "tag": "Cábala" },
+        { "numero": "32", "tag": "Favorito" },
+        { "numero": "15", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "0601", "tipo": "4 cifras" },
+        { "numero": "2027", "tipo": "4 cifras" },
+        { "numero": "306", "tipo": "3 cifras" },
+        { "numero": "632", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["06 con 03", "06 con 32", "03 con 15"],
+      "cta": "¡Pasá hoy por tu boleta en La Coyunda 2607!",
+      "pregunta": "¿Qué número le dejaste en los zapatitos?"
+    },
+    "02-14": {
+      "titulo": "Día de los Enamorados",
+      "descripcion": "Un clásico para jugar de a dos y compartir la suerte con esa persona especial.",
+      "numero": "93",
+      "motivo": "El enamorado en la tabla de los sueños",
+      "palpitos": [
+        { "numero": "14", "tag": "Fecha" },
+        { "numero": "16", "tag": "Cábala" },
+        { "numero": "21", "tag": "Favorito" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1402", "tipo": "4 cifras" },
+        { "numero": "1993", "tipo": "4 cifras" },
+        { "numero": "293", "tipo": "3 cifras" },
+        { "numero": "414", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["93 con 14", "93 con 16", "14 con 21"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Con qué número compartís la suerte hoy?"
+    },
+    "04-02": {
+      "titulo": "Día de los Veteranos de Malvinas",
+      "descripcion": "Memoria, respeto y homenaje eterno a nuestros héroes de Malvinas.",
+      "numero": "12",
+      "motivo": "El soldado · Homenaje del 2 de abril",
+      "palpitos": [
+        { "numero": "02", "tag": "Fecha" },
+        { "numero": "82", "tag": "Memoria" },
+        { "numero": "04", "tag": "Cábala" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1982", "tipo": "4 cifras" },
+        { "numero": "0204", "tipo": "4 cifras" },
+        { "numero": "402", "tipo": "3 cifras" },
+        { "numero": "212", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["12 con 02", "82 con 02", "12 con 82"],
+      "cta": "¡Te esperamos en Agencia Polosky, La Coyunda 2607!",
+      "pregunta": "Hoy acompañamos el homenaje. ¿Cuál es tu número del día?"
+    },
+    "05-01": {
+      "titulo": "Día del Trabajador",
+      "descripcion": "Un saludo grande para todos los vecinos que le ponen el hombro cada día.",
+      "numero": "50",
+      "motivo": "El pan · Clásico del 1º de mayo",
+      "palpitos": [
+        { "numero": "01", "tag": "Fecha" },
+        { "numero": "32", "tag": "Favorito" },
+        { "numero": "05", "tag": "Cábala" }
+      ],
+      "cifras_jugar": [
+        { "numero": "0105", "tipo": "4 cifras" },
+        { "numero": "1950", "tipo": "4 cifras" },
+        { "numero": "550", "tipo": "3 cifras" },
+        { "numero": "101", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["50 con 01", "50 con 32", "01 con 05"],
+      "cta": "¡Feliz día! Pasá por tu suerte en La Coyunda 2607.",
+      "pregunta": "¿Qué número te acompaña siempre?"
+    },
+    "05-25": {
+      "titulo": "Día de la Revolución de Mayo",
+      "descripcion": "Una fecha patria que nos une. Tradición, historia y buenos deseos para toda la gente de Ituzaingó.",
+      "numero": "25",
+      "motivo": "Fecha patria del 25 de mayo",
+      "palpitos": [
+        { "numero": "55", "tag": "Caliente" },
+        { "numero": "50", "tag": "Tradición" },
+        { "numero": "10", "tag": "Cábala" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1810", "tipo": "4 cifras" },
+        { "numero": "2505", "tipo": "4 cifras" },
+        { "numero": "525", "tipo": "3 cifras" },
+        { "numero": "810", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["25 con 10", "25 con 50", "55 con 25"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Locro, pastelitos o qué no falta en tu casa?"
+    },
+    "06-20": {
+      "titulo": "Día de la Bandera",
+      "descripcion": "Homenaje a nuestra bandera celeste y blanca y a la memoria de Manuel Belgrano.",
+      "numero": "20",
+      "motivo": "Fecha patria del 20 de junio",
+      "palpitos": [
+        { "numero": "31", "tag": "Cábala" },
+        { "numero": "12", "tag": "Historia" },
+        { "numero": "06", "tag": "Fecha" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1820", "tipo": "4 cifras" },
+        { "numero": "2006", "tipo": "4 cifras" },
+        { "numero": "620", "tipo": "3 cifras" },
+        { "numero": "820", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["20 con 06", "20 con 12", "31 con 20"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Qué número elegís hoy para honrar la fecha?"
+    },
+    "07-09": {
+      "titulo": "Día de la Independencia",
+      "descripcion": "Celebramos nuestra historia con la misma cercanía de siempre en el barrio.",
+      "numero": "09",
+      "motivo": "Fecha patria del 9 de julio",
+      "palpitos": [
+        { "numero": "16", "tag": "Historia" },
+        { "numero": "20", "tag": "Cábala" },
+        { "numero": "97", "tag": "Mesa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1816", "tipo": "4 cifras" },
+        { "numero": "0907", "tipo": "4 cifras" },
+        { "numero": "709", "tipo": "3 cifras" },
+        { "numero": "816", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["09 con 16", "09 con 20", "16 con 97"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Tenés alguna cábala para el 9 de julio?"
+    },
+    "07-20": {
+      "titulo": "Día del Amigo",
+      "descripcion": "Nada mejor que celebrar la amistad, una buena charla y una boleta compartida.",
+      "numero": "20",
+      "motivo": "La fiesta · Día del Amigo",
+      "palpitos": [
+        { "numero": "99", "tag": "Cábala" },
+        { "numero": "45", "tag": "Brindis" },
+        { "numero": "32", "tag": "Favorito" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2007", "tipo": "4 cifras" },
+        { "numero": "1999", "tipo": "4 cifras" },
+        { "numero": "720", "tipo": "3 cifras" },
+        { "numero": "945", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["20 con 99", "20 con 45", "99 con 32"],
+      "cta": "¡Vengan por su boleta compartida en La Coyunda 2607!",
+      "pregunta": "¡Etiquetá al amigo con el que siempre compartís un número!"
+    },
+    "08-17": {
+      "titulo": "Paso a la Inmortalidad de San Martín",
+      "descripcion": "Recordamos al Padre de la Patria en una fecha llena de historia argentina.",
+      "numero": "12",
+      "motivo": "El soldado · 17 de agosto",
+      "palpitos": [
+        { "numero": "17", "tag": "Fecha" },
+        { "numero": "24", "tag": "Cábala" },
+        { "numero": "08", "tag": "Mes" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1708", "tipo": "4 cifras" },
+        { "numero": "1850", "tipo": "4 cifras" },
+        { "numero": "817", "tipo": "3 cifras" },
+        { "numero": "512", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["12 con 17", "17 con 24", "12 con 24"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Con qué número arrancás el feriado?"
+    },
+    "08-30": {
+      "titulo": "Santa Rosa",
+      "descripcion": "Clásico del calendario popular y un infaltable en la tabla de los sueños.",
+      "numero": "30",
+      "motivo": "Santa Rosa en los sueños",
+      "palpitos": [
+        { "numero": "39", "tag": "Lluvia" },
+        { "numero": "83", "tag": "Mal tiempo" },
+        { "numero": "08", "tag": "Cábala" }
+      ],
+      "cifras_jugar": [
+        { "numero": "3008", "tipo": "4 cifras" },
+        { "numero": "1930", "tipo": "4 cifras" },
+        { "numero": "830", "tipo": "3 cifras" },
+        { "numero": "039", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["30 con 39", "30 con 83", "39 con 83"],
+      "cta": "¡No te quedes afuera en La Coyunda 2607!",
+      "pregunta": "¿Le jugás a Santa Rosa cuando llega la tormenta?"
+    },
+    "09-21": {
+      "titulo": "Día de la Primavera",
+      "descripcion": "Arranca la estación más linda y el barrio se llena de color y buena suerte.",
+      "numero": "81",
+      "motivo": "Las flores · 21 de septiembre",
+      "palpitos": [
+        { "numero": "21", "tag": "Fecha" },
+        { "numero": "59", "tag": "Cábala" },
+        { "numero": "09", "tag": "Mes" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2109", "tipo": "4 cifras" },
+        { "numero": "1981", "tipo": "4 cifras" },
+        { "numero": "921", "tipo": "3 cifras" },
+        { "numero": "081", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["81 con 21", "81 con 59", "21 con 09"],
+      "cta": "¡Recibí la primavera en La Coyunda 2607!",
+      "pregunta": "¿Cuál es tu número de la suerte para esta primavera?"
+    },
+    "11-10": {
+      "titulo": "Día de la Tradición",
+      "descripcion": "Mate, costumbres argentinas y los clásicos números de siempre en Ituzaingó.",
+      "numero": "24",
+      "motivo": "El caballo · 10 de noviembre",
+      "palpitos": [
+        { "numero": "10", "tag": "Fecha" },
+        { "numero": "55", "tag": "Música" },
+        { "numero": "50", "tag": "Tradición" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1011", "tipo": "4 cifras" },
+        { "numero": "1924", "tipo": "4 cifras" },
+        { "numero": "124", "tipo": "3 cifras" },
+        { "numero": "510", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["24 con 10", "24 con 55", "10 con 50"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Mate amargo o dulce para esperar el sorteo?"
+    },
+    "12-08": {
+      "titulo": "Día de la Virgen",
+      "descripcion": "Se arma el arbolito y arranca la época más linda de diciembre en el barrio.",
+      "numero": "60",
+      "motivo": "La virgen · 8 de diciembre",
+      "palpitos": [
+        { "numero": "08", "tag": "Fecha" },
+        { "numero": "20", "tag": "Fiesta" },
+        { "numero": "84", "tag": "Cábala" }
+      ],
+      "cifras_jugar": [
+        { "numero": "0812", "tipo": "4 cifras" },
+        { "numero": "1960", "tipo": "4 cifras" },
+        { "numero": "260", "tipo": "3 cifras" },
+        { "numero": "808", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["60 con 08", "60 con 20", "08 con 84"],
+      "cta": "¡Pasá hoy por tu boleta en La Coyunda 2607!",
+      "pregunta": "¿Ya armaste el arbolito? ¡Contanos tu número!"
+    },
+    "12-19": {
+      "titulo": "Sábado de cábalas y pálpitos",
+      "descripcion": "Se viene fin de año y el barrio ya juega sus favoritos. ¡Elegí el tuyo y no te quedes afuera!",
+      "numero": "20",
+      "motivo": "Cábala de fiesta y fin de año",
+      "palpitos": [
+        { "numero": "32", "tag": "Caliente" },
+        { "numero": "72", "tag": "Sorpresa" },
+        { "numero": "15", "tag": "Favorito" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2026", "tipo": "4 cifras" },
+        { "numero": "1920", "tipo": "4 cifras" },
+        { "numero": "732", "tipo": "3 cifras" },
+        { "numero": "420", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["20 con 32", "72 con 15", "20 con 72"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Cuál jugás hoy? ¡Comentá tu número de la suerte!"
+    },
+    "12-20": {
+      "titulo": "Domingo de Telekino y Quini 6",
+      "descripcion": "Día ideal para revisar boletas, compartir un café y soñar con el pozo grande de la semana.",
+      "numero": "32",
+      "motivo": "El dinero · Domingo de pozos",
+      "palpitos": [
+        { "numero": "20", "tag": "Fiesta" },
+        { "numero": "15", "tag": "Favorito" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2012", "tipo": "4 cifras" },
+        { "numero": "2026", "tipo": "4 cifras" },
+        { "numero": "732", "tipo": "3 cifras" },
+        { "numero": "320", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["32 con 20", "32 con 15", "20 con 72"],
+      "cta": "¡Pasá por tu boleta antes del cierre en La Coyunda 2607!",
+      "pregunta": "¿Ya jugaste tu boleta del domingo?"
+    },
+    "12-24": {
+      "titulo": "Nochebuena en Ituzaingó",
+      "descripcion": "Brindemos por la mesa llena, los encuentros y los buenos deseos para todos nuestros vecinos.",
+      "numero": "97",
+      "motivo": "La mesa · Nochebuena",
+      "palpitos": [
+        { "numero": "24", "tag": "Fecha" },
+        { "numero": "45", "tag": "Brindis" },
+        { "numero": "20", "tag": "Fiesta" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2412", "tipo": "4 cifras" },
+        { "numero": "1997", "tipo": "4 cifras" },
+        { "numero": "297", "tipo": "3 cifras" },
+        { "numero": "024", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["97 con 24", "97 con 45", "24 con 20"],
+      "cta": "¡Felices Fiestas! Te esperamos en La Coyunda 2607.",
+      "pregunta": "¿Cuál es la cábala de tu familia para Navidad?"
+    },
+    "12-25": {
+      "titulo": "Feliz Navidad",
+      "descripcion": "Desde Agencia Polosky les deseamos una Navidad llena de paz, alegría y buenos momentos.",
+      "numero": "02",
+      "motivo": "El niño · 25 de diciembre",
+      "palpitos": [
+        { "numero": "25", "tag": "Fecha" },
+        { "numero": "20", "tag": "Fiesta" },
+        { "numero": "50", "tag": "Pan" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2512", "tipo": "4 cifras" },
+        { "numero": "2026", "tipo": "4 cifras" },
+        { "numero": "202", "tipo": "3 cifras" },
+        { "numero": "525", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["02 con 25", "02 con 20", "25 con 50"],
+      "cta": "¡Muy feliz Navidad para todo Ituzaingó!",
+      "pregunta": "¡Contanos qué número soñaste anoche!"
+    },
+    "12-28": {
+      "titulo": "Día de los Inocentes",
+      "descripcion": "Jornada ideal para reírse un rato, cuidarse de las bromas... ¡y no dormirse con los últimos sorteos del año!",
+      "numero": "75",
+      "motivo": "El payaso · Clásico del 28/12",
+      "palpitos": [
+        { "numero": "28", "tag": "Fecha" },
+        { "numero": "32", "tag": "Caliente" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2812", "tipo": "4 cifras" },
+        { "numero": "2026", "tipo": "4 cifras" },
+        { "numero": "875", "tipo": "3 cifras" },
+        { "numero": "228", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["75 con 28", "75 con 32", "28 con 72"],
+      "cta": "¡Que no te hagan broma! Pasá por La Coyunda 2607.",
+      "pregunta": "¿Ya caíste en alguna broma hoy? ¡Comentá tu pálpito!"
+    },
+    "12-31": {
+      "titulo": "Fin de año en Ituzaingó",
+      "descripcion": "Último día para cerrar el año con ilusión y arrancar el 2027 con toda la buena onda.",
+      "numero": "31",
+      "motivo": "La luz · Último día del año",
+      "palpitos": [
+        { "numero": "20", "tag": "Fiesta" },
+        { "numero": "27", "tag": "Año 27" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "3112", "tipo": "4 cifras" },
+        { "numero": "2027", "tipo": "4 cifras" },
+        { "numero": "231", "tipo": "3 cifras" },
+        { "numero": "027", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["31 con 27", "31 con 20", "20 con 72"],
+      "cta": "¡Cerrá el año con suerte en La Coyunda 2607!",
+      "pregunta": "¿Qué número te trajo suerte este año?"
+    }
+  },
+  "por_dia_semana": {
+    "Lunes": {
+      "titulo": "Arranque de semana con suerte",
+      "descripcion": "Nuevo lunes en el barrio, cinco oportunidades para arrancar con el pie derecho.",
+      "numero": "32",
+      "motivo": "El dinero · Clásico para empezar la semana",
+      "palpitos": [
+        { "numero": "01", "tag": "Inicio" },
+        { "numero": "24", "tag": "Favorito" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1032", "tipo": "4 cifras" },
+        { "numero": "2401", "tipo": "4 cifras" },
+        { "numero": "332", "tipo": "3 cifras" },
+        { "numero": "724", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["32 con 01", "32 con 24", "01 con 72"],
+      "cta": "¡Arrancá la semana en La Coyunda 2607!",
+      "pregunta": "¿Con qué número abrís el lunes?"
+    },
+    "Martes": {
+      "titulo": "Martes de cábalas y pálpitos",
+      "descripcion": "Dicen que el martes no se casa ni se embarca... ¡pero se prueba suerte en los 5 turnos!",
+      "numero": "13",
+      "motivo": "La yeta · Muchos le juegan la contra hoy",
+      "palpitos": [
+        { "numero": "32", "tag": "Caliente" },
+        { "numero": "15", "tag": "Favorito" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1313", "tipo": "4 cifras" },
+        { "numero": "0315", "tipo": "4 cifras" },
+        { "numero": "213", "tipo": "3 cifras" },
+        { "numero": "532", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["13 con 32", "13 con 15", "32 con 72"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Al 13 lo jugás o le escapás?"
+    },
+    "Miercoles": {
+      "titulo": "Miércoles de pozos y suerte",
+      "descripcion": "Mitad de semana con Quini 6 y Loto Plus a la noche. ¡No te quedes afuera antes del cierre!",
+      "numero": "20",
+      "motivo": "La fiesta · Noche de Quini 6 y Loto Plus",
+      "palpitos": [
+        { "numero": "06", "tag": "Quini 6" },
+        { "numero": "32", "tag": "Favorito" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "0620", "tipo": "4 cifras" },
+        { "numero": "3206", "tipo": "4 cifras" },
+        { "numero": "620", "tipo": "3 cifras" },
+        { "numero": "332", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["20 con 06", "32 con 06", "20 con 32"],
+      "cta": "¡Jugá tu boleta antes del cierre en La Coyunda 2607!",
+      "pregunta": "¿Ya jugaste Quini 6 o Loto Plus para hoy?"
+    },
+    "Jueves": {
+      "titulo": "Jueves de corazonadas",
+      "descripcion": "Ya se siente el cierre de la semana. ¡Elegí tus favoritos antes de que salga La Previa!",
+      "numero": "24",
+      "motivo": "El caballo · Fijo entre los vecinos",
+      "palpitos": [
+        { "numero": "15", "tag": "Favorito" },
+        { "numero": "45", "tag": "Cábala" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2415", "tipo": "4 cifras" },
+        { "numero": "4524", "tipo": "4 cifras" },
+        { "numero": "424", "tipo": "3 cifras" },
+        { "numero": "515", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["24 con 15", "24 con 45", "15 con 72"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Qué número te viene dando vueltas hoy?"
+    },
+    "Viernes": {
+      "titulo": "Viernes de suerte en el barrio",
+      "descripcion": "Llegó el viernes y el barrio se entusiasma. ¡Proba tu pálpito en cualquiera de los 5 turnos!",
+      "numero": "15",
+      "motivo": "La niña bonita · Cábala de viernes",
+      "palpitos": [
+        { "numero": "32", "tag": "Caliente" },
+        { "numero": "20", "tag": "Fiesta" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "1532", "tipo": "4 cifras" },
+        { "numero": "2015", "tipo": "4 cifras" },
+        { "numero": "515", "tipo": "3 cifras" },
+        { "numero": "820", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["15 con 32", "15 con 20", "32 con 20"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Con qué número arrancás el finde?"
+    },
+    "Sabado": {
+      "titulo": "Sábado de cábalas y Loto Plus",
+      "descripcion": "Sábado completo con quinielas todo el día y Loto Plus a la noche. ¡No te quedes afuera!",
+      "numero": "20",
+      "motivo": "La fiesta · Clásico de sábado",
+      "palpitos": [
+        { "numero": "32", "tag": "Caliente" },
+        { "numero": "72", "tag": "Sorpresa" },
+        { "numero": "15", "tag": "Favorito" }
+      ],
+      "cifras_jugar": [
+        { "numero": "2032", "tipo": "4 cifras" },
+        { "numero": "1520", "tipo": "4 cifras" },
+        { "numero": "732", "tipo": "3 cifras" },
+        { "numero": "420", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["20 con 32", "72 con 15", "20 con 72"],
+      "cta": "¡Pasá hoy por tu jugada en La Coyunda 2607!",
+      "pregunta": "¿Cuál jugás hoy? ¡Comentá tu número de la suerte!"
+    },
+    "Domingo": {
+      "titulo": "Domingo de Telekino y Quini 6",
+      "descripcion": "Día ideal para revisar boletas, compartir un mate y soñar con el pozo grande de la semana.",
+      "numero": "32",
+      "motivo": "El dinero · Domingo de pozos millonarios",
+      "palpitos": [
+        { "numero": "20", "tag": "Fiesta" },
+        { "numero": "15", "tag": "Favorito" },
+        { "numero": "72", "tag": "Sorpresa" }
+      ],
+      "cifras_jugar": [
+        { "numero": "3206", "tipo": "4 cifras" },
+        { "numero": "1532", "tipo": "4 cifras" },
+        { "numero": "732", "tipo": "3 cifras" },
+        { "numero": "320", "tipo": "3 cifras" }
+      ],
+      "redoblonas": ["32 con 20", "32 con 15", "20 con 72"],
+      "cta": "¡Te esperamos para el próximo sorteo en La Coyunda 2607!",
+      "pregunta": "¿Ya revisaste tus boletas del domingo?"
+    }
+  }
+}

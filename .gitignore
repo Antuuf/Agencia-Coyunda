@@ -1,0 +1,5 @@
+salida/
+.tmp_render/
+config/telegram.json
+config/facebook.json
+*.log

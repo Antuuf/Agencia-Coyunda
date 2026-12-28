@@ -1,0 +1,36 @@
+{
+  "nombre": "Agencia Polosky",
+  "subtitulo": "Agencia Oficial · Ituzaingó",
+  "direccion": "La Coyunda 2607",
+  "localidad": "Ituzaingó, PBA",
+  "horario": "7:00 a 20:50 hs",
+  "telefono": "11 2390 6161",
+  "telefono_wa": "5491123906161",
+  "logo": "assets/logo.png",
+  "quinielas": [
+    "Nacional",
+    "Provincia",
+    "Córdoba",
+    "Santa Fe",
+    "Entre Ríos",
+    "Montevideo"
+  ],
+  "colores": {
+    "primario": "#70B552",
+    "primario_oscuro": "#4A8732",
+    "primario_medio": "#86C868",
+    "azul": "#2F50A0",
+    "azul_oscuro": "#1C336B",
+    "azul_medio": "#4268C4",
+    "acento": "#FFD147",
+    "acento_claro": "#FFE580",
+    "destacado": "#D93838",
+    "verde": "#70B552",
+    "fondo_claro": "#F3F8F1",
+    "fondo_claro_2": "#E3EFE0",
+    "texto": "#16243E",
+    "texto_suave": "#405575"
+  },
+  "juego_responsable": "+18 · El juego compulsivo es perjudicial para la salud · Asistencia gratuita 0800-444-4000",
+  "hashtags_base": "#AgenciaPolosky #Ituzaingo #ZonaOeste #Quiniela #LoteriaProvincia #PBA #Quini6 #LotoPlus #Telekino"
+}

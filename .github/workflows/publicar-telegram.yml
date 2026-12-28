@@ -1,0 +1,112 @@
+name: Enviar placas a Telegram
+
+on:
+  schedule:
+    # Horarios en UTC (Argentina = UTC-3, sin horario de verano)
+    # 08:30 ART todos los dias -> Efemeride + Atrasados + Pozos
+    - cron: '30 11 * * *'
+    # 10:35 ART lunes a sabados -> La Previa
+    - cron: '35 13 * * 1-6'
+    # 12:25 ART lunes a sabados -> La Primera
+    - cron: '25 15 * * 1-6'
+    # 15:25 ART lunes a sabados -> Matutina
+    - cron: '25 18 * * 1-6'
+    # 18:25 ART lunes a sabados -> Vespertina
+    - cron: '25 21 * * 1-6'
+    # 21:30 ART lunes a sabados (= 00:30 UTC martes a domingo) -> Nocturna
+    - cron: '30 0 * * 0,2-6'
+
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'Que placas enviar'
+        required: true
+        default: 'todas'
+        type: choice
+        options:
+          - todas
+          - manana
+          - resultados
+          - atrasados
+          - efemeride
+          - pozos
+      turno:
+        description: 'Turno de quiniela'
+        required: true
+        default: 'ultimo'
+        type: choice
+        options:
+          - ultimo
+          - Previa
+          - Primera
+          - Matutina
+          - Vespertina
+          - Nocturna
+
+jobs:
+  generar-y-enviar:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Definir modo y turno segun horario
+        id: cfg
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $modo  = "${{ inputs.modo }}"
+            $turno = "${{ inputs.turno }}"
+            $soloPub = "false"
+          } else {
+            $sched = "${{ github.event.schedule }}"
+            $soloPub = "true"
+            switch ($sched) {
+              "30 11 * * *"      { $modo = "manana";     $turno = "ultimo" }
+              "35 13 * * 1-6"    { $modo = "resultados"; $turno = "Previa" }
+              "25 15 * * 1-6"    { $modo = "resultados"; $turno = "Primera" }
+              "25 18 * * 1-6"    { $modo = "resultados"; $turno = "Matutina" }
+              "25 21 * * 1-6"    { $modo = "resultados"; $turno = "Vespertina" }
+              "30 0 * * 0,2-6"   { $modo = "resultados"; $turno = "Nocturna" }
+              default            { $modo = "resultados"; $turno = "ultimo" }
+            }
+          }
+          Write-Output "Configuracion elegida -> modo=$modo | turno=$turno | soloSiPublicado=$soloPub"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "modo=$modo"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "turno=$turno"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "solo_pub=$soloPub"
+
+      - name: Actualizar datos reales
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          & .\scripts\actualizar-datos.ps1 -Turno "${{ steps.cfg.outputs.turno }}"
+
+      - name: Generar placas PNG y textos
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $modo = "${{ steps.cfg.outputs.modo }}"
+          if ($modo -eq "manana") {
+            foreach ($t in @("efemeride", "atrasados", "pozos")) {
+              & .\scripts\generar-placas.ps1 -Tipo $t
+            }
+          } else {
+            & .\scripts\generar-placas.ps1 -Tipo $modo
+          }
+
+      - name: Enviar a Telegram
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          if ("${{ steps.cfg.outputs.solo_pub }}" -eq "true") {
+            & .\scripts\enviar-telegram.ps1 -Tipo "${{ steps.cfg.outputs.modo }}" -SoloSiPublicado
+          } else {
+            & .\scripts\enviar-telegram.ps1 -Tipo "${{ steps.cfg.outputs.modo }}"
+          }

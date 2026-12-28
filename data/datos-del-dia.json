@@ -1,0 +1,160 @@
+{
+    "_nota":  "Actualizado automaticamente desde numerosenvivo.com.ar y jugandoonline.com.ar (2026-12-28 18:15:49). Favoritos editables a mano; agrega \"manual\": true dentro de efemeride para fijarla.",
+    "es_ejemplo":  false,
+    "fecha":  "2026-12-28",
+    "etiqueta_fecha":  "Lunes 28 de diciembre de 2026",
+    "fuente":  "numerosenvivo.com.ar",
+    "resultados":  {
+                       "titulo":  "Vespertina · 18:00 hs",
+                       "subtitulo":  "Resultados a la cabeza · Todas las quinielas",
+                       "quinielas":  [
+                                         {
+                                             "nombre":  "Nacional",
+                                             "detalle":  "Ciudad",
+                                             "cabeza":  "7034",
+                                             "estado":  "publicado"
+                                         },
+                                         {
+                                             "nombre":  "Provincia",
+                                             "detalle":  "Buenos Aires",
+                                             "cabeza":  "4238",
+                                             "estado":  "publicado"
+                                         },
+                                         {
+                                             "nombre":  "Córdoba",
+                                             "detalle":  "Provincial",
+                                             "cabeza":  "----",
+                                             "estado":  "pendiente"
+                                         },
+                                         {
+                                             "nombre":  "Santa Fe",
+                                             "detalle":  "Provincial",
+                                             "cabeza":  "1624",
+                                             "estado":  "publicado"
+                                         },
+                                         {
+                                             "nombre":  "Entre Ríos",
+                                             "detalle":  "IAFAS",
+                                             "cabeza":  "0423",
+                                             "estado":  "publicado"
+                                         },
+                                         {
+                                             "nombre":  "Montevideo",
+                                             "detalle":  "Uruguay",
+                                             "cabeza":  "4475",
+                                             "estado":  "publicado"
+                                         }
+                                     ],
+                       "nota_pie":  "¡Revisá tu boleta y consultá las 20 posiciones en el local!"
+                   },
+    "atrasados_y_favoritos":  {
+                                  "titulo":  "Atrasados y Favoritos",
+                                  "subtitulo":  "Estadística real Provincia · Referencia del día",
+                                  "atrasados":  [
+                                                    {
+                                                        "numero":  "12",
+                                                        "dias":  "109 sorteos sin salir"
+                                                    },
+                                                    {
+                                                        "numero":  "88",
+                                                        "dias":  "101 sorteos sin salir"
+                                                    },
+                                                    {
+                                                        "numero":  "39",
+                                                        "dias":  "100 sorteos sin salir"
+                                                    },
+                                                    {
+                                                        "numero":  "79",
+                                                        "dias":  "98 sorteos sin salir"
+                                                    }
+                                                ],
+                                  "favoritos":  [
+                                                    {
+                                                        "numero":  "32",
+                                                        "nota":  "El más pedido del barrio · Ideal a los 5 y a los 10"
+                                                    },
+                                                    {
+                                                        "numero":  "20",
+                                                        "nota":  "Clásico de fin de año · ¡Se juega fuerte hoy!"
+                                                    },
+                                                    {
+                                                        "numero":  "24",
+                                                        "nota":  "Favorito de la mañana · Muchos lo buscan"
+                                                    }
+                                                ],
+                                  "nota_pie":  "Referencia estadística. ¡Pasá a probar tu suerte por Agencia Polosky!"
+                              },
+    "efemeride":  {
+                      "titulo":  "Día de los Inocentes",
+                      "descripcion":  "Jornada ideal para reírse un rato, cuidarse de las bromas... ¡y no dormirse con los últimos sorteos del año!",
+                      "numero":  "75",
+                      "motivo":  "El payaso · Clásico del 28/12",
+                      "palpitos":  [
+                                       {
+                                           "numero":  "28",
+                                           "tag":  "Fecha"
+                                       },
+                                       {
+                                           "numero":  "32",
+                                           "tag":  "Caliente"
+                                       },
+                                       {
+                                           "numero":  "72",
+                                           "tag":  "Sorpresa"
+                                       }
+                                   ],
+                      "cifras_jugar":  [
+                                           {
+                                               "numero":  "2812",
+                                               "tipo":  "4 cifras"
+                                           },
+                                           {
+                                               "numero":  "2026",
+                                               "tipo":  "4 cifras"
+                                           },
+                                           {
+                                               "numero":  "875",
+                                               "tipo":  "3 cifras"
+                                           },
+                                           {
+                                               "numero":  "228",
+                                               "tipo":  "3 cifras"
+                                           }
+                                       ],
+                      "redoblonas":  [
+                                         "75 con 28",
+                                         "75 con 32",
+                                         "28 con 72"
+                                     ],
+                      "cta":  "¡Que no te hagan broma! Pasá por La Coyunda 2607.",
+                      "pregunta":  "¿Ya caíste en alguna broma hoy? ¡Comentá tu pálpito!"
+                  },
+    "pozos":  {
+                  "titulo":  "¡Pozos Millonarios!",
+                  "subtitulo":  "No te quedes afuera · Jugá tu boleta antes del cierre",
+                  "items":  [
+                                {
+                                    "juego":  "Quini 6",
+                                    "pozo":  "$ 9.900 millones",
+                                    "subtexto":  "Pozo estimado para el próximo sorteo",
+                                    "proximo":  "Sorteo 3439 · 30/12/2026 · 21:15 hs",
+                                    "color":  "#70B552"
+                                },
+                                {
+                                    "juego":  "Loto Plus",
+                                    "pozo":  "$ 25.321 millones",
+                                    "subtexto":  "Último sorteo: 3947 (26/12/2026) · Pozo acumulado",
+                                    "proximo":  "Próximo sorteo: Miércoles y sábados · 22:00 hs aprox.",
+                                    "color":  "#2F50A0"
+                                },
+                                {
+                                    "juego":  "Telekino",
+                                    "pozo":  "$ 1.700 millones",
+                                    "subtexto":  "Premios totales est.: $ 2.000 millones",
+                                    "proximo":  "Sorteo 2461 · 03/01/2027 · Cartón Celeste",
+                                    "color":  "#D93838"
+                                }
+                            ],
+                  "nota_pie":  "Verificá el monto oficial actualizado en Agencia Polosky."
+              }
+}

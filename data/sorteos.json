@@ -1,0 +1,40 @@
+{
+  "quinielas": [
+    { "id": "nacional", "nombre": "Nacional", "detalle": "Lotería de la Ciudad" },
+    { "id": "provincia", "nombre": "Provincia", "detalle": "Provincia de Buenos Aires" },
+    { "id": "cordoba", "nombre": "Córdoba", "detalle": "Lotería de Córdoba" },
+    { "id": "santa_fe", "nombre": "Santa Fe", "detalle": "Lotería de Santa Fe" },
+    { "id": "entre_rios", "nombre": "Entre Ríos", "detalle": "IAFAS Entre Ríos" },
+    { "id": "montevideo", "nombre": "Montevideo", "detalle": "Quiniela de Montevideo" }
+  ],
+  "turnos": [
+    { "id": "la_previa", "nombre": "La Previa", "horario": "10:15 hs", "dias": "Lunes a sábados" },
+    { "id": "primera", "nombre": "La Primera", "horario": "12:00 hs", "dias": "Lunes a sábados" },
+    { "id": "matutina", "nombre": "Matutina", "horario": "15:00 hs", "dias": "Lunes a sábados" },
+    { "id": "vespertina", "nombre": "Vespertina", "horario": "18:00 hs", "dias": "Lunes a sábados" },
+    { "id": "nocturna", "nombre": "Nocturna", "horario": "21:00 hs", "dias": "Lunes a sábados" }
+  ],
+  "poceados": [
+    {
+      "id": "quini6",
+      "nombre": "Quini 6",
+      "organizador": "Lotería de Santa Fe",
+      "dias": "Miércoles y domingos",
+      "horario": "21:15 hs"
+    },
+    {
+      "id": "loto_plus",
+      "nombre": "Loto Plus",
+      "organizador": "Lotería de la Ciudad",
+      "dias": "Miércoles y sábados",
+      "horario": "22:00 hs aprox."
+    },
+    {
+      "id": "telekino",
+      "nombre": "Telekino",
+      "organizador": "Caja Popular de Tucumán",
+      "dias": "Domingos",
+      "horario": "13:00 a 16:00 hs"
+    }
+  ]
+}

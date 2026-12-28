@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1350px;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+    color: {{TEXTO}};
+  }
+  .canvas {
+    width: 1080px;
+    height: 1350px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background:
+      radial-gradient(circle at 12px 12px, rgba(112,181,82,0.12) 2px, transparent 2.5px) 0 0 / 28px 28px,
+      linear-gradient(180deg, {{FONDO_CLARO}} 0%, {{FONDO_CLARO_2}} 100%);
+  }
+  .ejemplo-banner {
+    {{MOSTRAR_EJEMPLO}}
+    position: absolute;
+    top: 22px;
+    right: -54px;
+    background: {{DESTACADO}};
+    color: #FFFFFF;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 2px;
+    padding: 8px 68px;
+    transform: rotate(35deg);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    z-index: 30;
+    text-transform: uppercase;
+  }
+  .header {
+    background:
+      repeating-linear-gradient(
+        -28deg,
+        rgba(255,255,255,0.06) 0px,
+        rgba(255,255,255,0.06) 22px,
+        transparent 22px,
+        transparent 44px
+      ),
+      radial-gradient(circle at 90% 20%, rgba(255,214,0,0.28) 0%, transparent 40%),
+      linear-gradient(135deg, {{PRIMARIO_OSCURO}} 0%, {{PRIMARIO}} 62%, {{PRIMARIO_MEDIO}} 100%);
+    padding: 36px 52px 32px;
+    color: #FFFFFF;
+    position: relative;
+    border-bottom: 12px solid {{AZUL}};
+  }
+  .accent-strip {
+    position: absolute; bottom: -12px; left: 0; width: 340px; height: 12px; background: {{ACENTO}};
+  }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo-circle {
+    width: 86px; height: 86px; border-radius: 20px;
+    background: {{AZUL}}; border: 4px solid #FFFFFF;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(28,51,107,0.32);
+    flex-shrink: 0;
+  }
+  .logo-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-name { font-family: 'Bahnschrift', 'Segoe UI', sans-serif; font-size: 38px; font-weight: 700; line-height: 1; text-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+  .brand-sub {
+    font-size: 16px; color: #FFFFFF; background: {{AZUL}};
+    display: inline-block; padding: 4px 14px; border-radius: 999px;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 6px; font-weight: 700;
+  }
+  .pill-date {
+    background: rgba(47,80,160,0.92); border: 2.5px solid #FFFFFF; color: #FFFFFF;
+    padding: 10px 22px; border-radius: 999px; font-size: 19px; font-weight: 700;
+  }
+  .title-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .title {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 62px; font-weight: 700; text-transform: uppercase; line-height: 1;
+    margin-bottom: 6px; text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .subtitle { font-size: 20px; color: #F4FFE6; font-weight: 700; }
+  .sticker {
+    background: {{DESTACADO}}; color: #FFFFFF;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    padding: 12px 20px; border-radius: 16px; border: 4px solid #FFFFFF;
+    transform: rotate(4deg); box-shadow: 0 8px 18px rgba(0,0,0,0.28); white-space: nowrap;
+  }
+
+  .content {
+    flex: 1; padding: 24px 48px 18px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase;
+    padding: 8px 22px; border-radius: 999px; margin-bottom: 12px; color: #FFFFFF;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.14);
+  }
+  .label-red { background: {{DESTACADO}}; border: 2px solid #FFFFFF; }
+  .label-blue { background: {{AZUL}}; border: 2px solid {{ACENTO}}; color: {{ACENTO_CLARO}}; }
+
+  .grid-atrasados { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .ball-card {
+    background: #FFFFFF; border-radius: 24px; padding: 18px 12px 16px;
+    text-align: center; box-shadow: 0 10px 22px rgba(0,0,150,0.11);
+    border: 3px solid #F6B8B8; border-top: 10px solid {{DESTACADO}};
+    display: flex; flex-direction: column; align-items: center; gap: 8px; overflow: hidden;
+  }
+  .ball {
+    width: 112px; height: 112px; border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 24%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.2) 22%, transparent 38%),
+      radial-gradient(circle at 50% 55%, #FFF2A6 0%, {{ACENTO}} 56%, #D49A00 100%);
+    border: 5px solid {{AZUL}};
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 56px; font-weight: 700; color: {{AZUL}};
+    box-shadow: 0 10px 18px rgba(0,0,150,0.24), inset 0 -6px 10px rgba(0,0,0,0.15);
+  }
+  .sueno-name {
+    font-size: 20px; font-weight: 700; color: {{AZUL}};
+    line-height: 1.12; min-height: 46px; display: flex; align-items: center; justify-content: center;
+  }
+  .atraso-meta {
+    font-size: 15px; color: #FFFFFF; background: {{DESTACADO}};
+    padding: 5px 12px; border-radius: 999px; font-weight: 700;
+  }
+
+  .fav-list { display: flex; flex-direction: column; gap: 12px; }
+  .fav-row {
+    background: #FFFFFF; border-radius: 22px; padding: 14px 24px;
+    display: flex; align-items: center; gap: 22px;
+    box-shadow: 0 8px 20px rgba(0,0,150,0.10);
+    border: 3px solid #CFE8BC; border-left: 14px solid {{PRIMARIO}}; overflow: hidden;
+  }
+  .fav-badge {
+    width: 82px; height: 82px; border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 24%, rgba(255,255,255,0.45) 0%, transparent 32%),
+      linear-gradient(145deg, {{AZUL_MEDIO}}, {{AZUL}});
+    color: #A6F07E;
+    border: 4px solid {{PRIMARIO}};
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 44px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(0,0,150,0.22);
+  }
+  .fav-title {
+    font-family: 'Bahnschrift', 'Segoe UI', sans-serif;
+    font-size: 32px; font-weight: 700; color: {{AZUL}}; line-height: 1.08;
+  }
+  .fav-sub { font-size: 20px; color: {{TEXTO_SUAVE}}; margin-top: 3px; font-weight: 700; }
+
+  .cta-note {
+    margin-top: auto;
+    background: {{AZUL}}; color: {{ACENTO_CLARO}};
+    border-radius: 18px; padding: 14px 24px;
+    font-size: 21px; text-align: center; font-weight: 700;
+    box-shadow: 0 6px 16px rgba(0,0,150,0.18);
+  }
+  .footer {
+    background: linear-gradient(90deg, {{AZUL_OSCURO}} 0%, {{AZUL}} 100%);
+    color: #FFFFFF; padding: 22px 48px 20px; border-top: 8px solid {{PRIMARIO}};
+  }
+  .contact-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 22px; font-weight: 700; margin-bottom: 10px;
+  }
+  .contact-item { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: {{ACENTO}}; display: inline-block; }
+  .legal {
+    font-size: 16px; color: #C7D4FF; text-align: center; letter-spacing: 0.4px;
+    padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.18); font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="ejemplo-banner">Ejemplo</div>
+    <div class="header">
+      <div class="accent-strip"></div>
+      <div class="brand-row">
+        <div class="brand">
+          <div class="logo-circle">
+            <img src="{{LOGO_URI}}" alt="{{AGENCIA_NOMBRE}}">
+          </div>
+          <div>
+            <div class="brand-name">{{AGENCIA_NOMBRE}}</div>
+            <div class="brand-sub">{{AGENCIA_SUBTITULO}}</div>
+          </div>
+        </div>
+        <div class="pill-date">{{FECHA_ETIQUETA}}</div>
+      </div>
+      <div class="title-wrap">
+        <div>
+          <div class="title">{{TITULO}}</div>
+          <div class="subtitle">{{SUBTITULO}}</div>
+        </div>
+        <div class="sticker">¡Ojo hoy!</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div>
+        <div class="section-label label-red">● ¡Los más atrasados!</div>
+        <div class="grid-atrasados">
+          {{BLOQUE_ATRASADOS}}
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label label-blue">★ Favoritos del barrio</div>
+        <div class="fav-list">
+          {{BLOQUE_FAVORITOS}}
+        </div>
+      </div>
+
+      <div class="cta-note">★ {{NOTA_PIE}}</div>
+    </div>
+
+    <div class="footer">
+      <div class="contact-row">
+        <div class="contact-item"><span class="dot"></span><span>{{AGENCIA_DIRECCION}}, {{AGENCIA_LOCALIDAD}}</span></div>
+        <div class="contact-item"><span class="dot"></span><span>{{AGENCIA_HORARIO}}</span></div>
+        <div class="contact-item"><span class="dot"></span><span>Tel: {{AGENCIA_TELEFONO}}</span></div>
+      </div>
+      <div class="legal">{{JUEGO_RESPONSABLE}}</div>
+    </div>
+  </div>
+</body>
+</html>
