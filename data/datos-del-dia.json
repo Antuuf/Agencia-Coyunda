@@ -40,9 +40,9 @@
                                          },
                                          {
                                              "nombre":  "Montevideo",
-                                             "detalle":  "Uruguay",
-                                             "cabeza":  "4475",
-                                             "estado":  "publicado"
+                                             "detalle":  "Sin sorteo este turno",
+                                             "cabeza":  "----",
+                                             "estado":  "pendiente"
                                          }
                                      ],
                        "nota_pie":  "¡Revisá tu boleta y consultá las 20 posiciones en el local!"

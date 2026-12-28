@@ -47,7 +47,14 @@ function Write-Utf8Text([string]$Path, [string]$Content) {
 
 function Get-ResultadosEstado($DatosObj) {
     $titulo = [string]$DatosObj.resultados.titulo
-    $esperaMontevideo = ($titulo -match '^(Vespertina|Nocturna)')
+    $esSabado = $false
+    try {
+        $dt = [datetime]::ParseExact([string]$DatosObj.fecha, "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture)
+        $esSabado = ($dt.DayOfWeek -eq [DayOfWeek]::Saturday)
+    } catch {}
+
+    # Montevideo plays in Matutina (15:00, Mon-Fri) and Nocturna (21:00, Mon-Sat)
+    $esperaMontevideo = ($titulo -match '^Nocturna') -or (($titulo -match '^Matutina') -and (-not $esSabado))
     $esperadas = @("Nacional", "Provincia", "C$($ChOacute)rdoba", "Santa Fe", "Entre R$($ChIacute)os")
     if ($esperaMontevideo) {
         $esperadas += "Montevideo"

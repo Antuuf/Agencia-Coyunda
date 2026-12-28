@@ -74,7 +74,7 @@ flowchart LR
    - Ante caídas de red o respuestas parciales, el scraper preserva los últimos datos válidos del mismo día en lugar de sobrescribir con valores vacíos.
    - Si un dato no puede verificarse (por ejemplo un monto ausente), se marca explícitamente como `"Consultar"` en vez de inventar cifras.
 4. **Mapeo correcto de reglas de dominio:**
-   - **Montevideo** solo se espera en *Vespertina* y *Nocturna* (y se mapea correctamente la nomenclatura uruguaya a los turnos de Argentina).
+   - **Montevideo** juega en **Matutina (15:00 hs, lun–vie)** y **Nocturna (21:00 hs, lun–sáb)** — nunca en *Previa*, *Primera* ni *Vespertina*. El scraper reconcilia automáticamente la etiqueta `"Vespertina"` que usa la fuente web para el sorteo uruguayo de las 15:00 hs y la mapea al turno argentino **Matutina**.
    - Cruce automático de las últimas dos cifras contra la tabla tradicional de los sueños (`00–99`).
    - Selección automática de efeméride por fecha especial (`por_fecha`) con respaldo por día de la semana (`por_dia_semana`) enriquecido con el número más atrasado real.
 5. **UX móvil y manejo seguro de credenciales:**
@@ -91,8 +91,8 @@ flowchart LR
 | **08:30 hs** | Todos los días | — | Efeméride + Atrasados/Favoritos + Pozos |
 | **10:35 hs** | Lun a Sáb | 10:45 · 10:55 · 11:05 | Resultados **La Previa** (5 quinielas) |
 | **12:25 hs** | Lun a Sáb | 12:35 · 12:45 · 12:55 | Resultados **La Primera** (5 quinielas) |
-| **15:25 hs** | Lun a Sáb | 15:35 · 15:45 · 15:55 | Resultados **Matutina** (5 quinielas) |
-| **18:25 hs** | Lun a Sáb | 18:35 · 18:45 · 18:55 | Resultados **Vespertina** (6 quinielas) |
+| **15:25 hs** | Lun a Sáb | 15:35 · 15:45 · 15:55 | Resultados **Matutina** (6 quinielas; 5 los sáb) |
+| **18:25 hs** | Lun a Sáb | 18:35 · 18:45 · 18:55 | Resultados **Vespertina** (5 quinielas) |
 | **21:30 hs** | Lun a Sáb | 21:40 · 21:50 · 22:00 | Resultados **Nocturna** (6 quinielas) |
 
 > Los turnos también pueden dispararse manualmente desde **Actions → Run workflow** eligiendo `modo` y `turno`.

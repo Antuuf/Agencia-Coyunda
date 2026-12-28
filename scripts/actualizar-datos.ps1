@@ -166,29 +166,39 @@ foreach ($j in $Jurisdicciones) {
     try {
         $html = Fetch-Page $url
         $parsed = Parse-QuinielaToday $html
-        # Uruguaya page reports the Argentine turno in "El ultimo turno disponible es la Vespertina/Nocturna del <fecha> y tiene como cabeza el XXXX"
+        # Uruguaya page reports the 15:00 draw sometimes as "Matutina" and sometimes as "Vespertina" (same draw).
+        # In Argentine agencies (Agencia Polosky), Montevideo plays in Matutina (15:00, Mon-Fri) and Nocturna (21:00, Mon-Sat).
         if ($j.slug -eq "uruguaya") {
             $txtU = Strip-Html $html
-            $mDirect = [regex]::Match($txtU, "ultimo turno disponible es la\s+(Vespertina|Nocturna)\s+del\s+([^y]+?)\s+y tiene como cabeza el\s+(\d{4})", "IgnoreCase")
+            $parsed = @{}
+            $mDirect = [regex]::Match($txtU, "ultimo turno disponible es la\s+(Matutina|Vespertina|Nocturna)\s+del\s+([^y]+?)\s+y tiene como cabeza el\s+(\d{4})", "IgnoreCase")
             if (-not $mDirect.Success) {
-                $mDirect = [regex]::Match($txtU, "turno disponible es la\s+(Vespertina|Nocturna)\s+del\s+(\d{1,2}\s+de\s+[a-z]+\s+de\s+\d{4})\s+y tiene como cabeza el\s+(\d{4})", "IgnoreCase")
+                $mDirect = [regex]::Match($txtU, "turno disponible es la\s+(Matutina|Vespertina|Nocturna)\s+del\s+(\d{1,2}\s+de\s+[a-z]+\s+de\s+\d{4})\s+y tiene como cabeza el\s+(\d{4})", "IgnoreCase")
             }
             if ($mDirect.Success) {
-                $tnAr = $mDirect.Groups[1].Value.Trim()
-                $fecU = $mDirect.Groups[2].Value.Trim()
-                $cabU = $mDirect.Groups[3].Value.Trim()
+                $tnRaw = $mDirect.Groups[1].Value.Trim()
+                $fecU  = $mDirect.Groups[2].Value.Trim()
+                $cabU  = $mDirect.Groups[3].Value.Trim()
                 if ($fecU -eq $FechaTextoLargo) {
+                    $tnAr = if ($tnRaw -ieq "Nocturna") { "Nocturna" } else { "Matutina" }
                     $parsed[$tnAr] = $cabU
                 }
             }
-            # Fallback if page shows today's date in header with exact turno name
+            # Fallback if page header shows today's date with "Matutina · Cabeza XXXX" or "Nocturna · Cabeza XXXX"
             if ($txtU -match [regex]::Escape($Now.ToString("dd/MM/yyyy"))) {
-                foreach ($tnU in @("Vespertina", "Nocturna")) {
-                    if (-not $parsed.ContainsKey($tnU)) {
-                        $mu = [regex]::Match($txtU, "$tnU\s+$ChMid\s+Cabeza\s+(\d{4})")
-                        if ($mu.Success) { $parsed[$tnU] = $mu.Groups[1].Value }
+                foreach ($tnU in @("Matutina", "Vespertina", "Nocturna")) {
+                    $mu = [regex]::Match($txtU, "$tnU\s+$ChMid\s+Cabeza\s+(\d{4})")
+                    if ($mu.Success) {
+                        $tnMap = if ($tnU -ieq "Nocturna") { "Nocturna" } else { "Matutina" }
+                        if (-not $parsed.ContainsKey($tnMap)) {
+                            $parsed[$tnMap] = $mu.Groups[1].Value
+                        }
                     }
                 }
+            }
+            # Montevideo has no 15:00 draw on Saturdays
+            if ($Now.DayOfWeek -eq [DayOfWeek]::Saturday -and $parsed.ContainsKey("Matutina")) {
+                $parsed.Remove("Matutina")
             }
         }
         $PorJuris[$j.slug] = $parsed
@@ -256,7 +266,8 @@ if ($PreservarResultadosTotal) {
                 estado  = "pendiente"
             }
         } else {
-            $detPend = if ($j.slug -eq "uruguaya" -and @("Previa", "Primera", "Matutina") -contains $TurnoElegido) {
+            $mvdSinSorteo = (@("Previa", "Primera", "Vespertina") -contains $TurnoElegido) -or ($TurnoElegido -eq "Matutina" -and $Now.DayOfWeek -eq [DayOfWeek]::Saturday)
+            $detPend = if ($j.slug -eq "uruguaya" -and $mvdSinSorteo) {
                 "Sin sorteo este turno"
             } else {
                 $j.detalle
