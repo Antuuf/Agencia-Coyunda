@@ -1,5 +1,6 @@
 salida/
 .tmp_render/
+.estado/
 config/telegram.json
 config/facebook.json
 *.log

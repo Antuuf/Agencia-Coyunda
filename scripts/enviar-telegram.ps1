@@ -1,8 +1,12 @@
-param(
+﻿param(
     [ValidateSet("todas", "manana", "resultados", "atrasados", "efemeride", "pozos")]
     [string]$Tipo = "todas",
     [switch]$SoloSiPublicado,
-    [switch]$Simular
+    [switch]$Simular,
+    [string]$EstadoPath = "",
+    [switch]$EsReintento,
+    [switch]$EsUltimoIntento,
+    [switch]$SoloEvaluar
 )
 
 $ErrorActionPreference = "Stop"
@@ -14,6 +18,7 @@ try {
 $Root = Split-Path -Parent $PSScriptRoot
 $DatosPath = Join-Path $Root "data\datos-del-dia.json"
 $LocalConfigPath = Join-Path $Root "config\telegram.json"
+$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 # Unicode constants (keep source strictly ASCII for PS 5.1 safety)
 $ChMid    = [char]0x00B7
@@ -24,9 +29,95 @@ $ChEacute = [char]0x00E9
 $ChUacute = [char]0x00FA
 $EPin     = [char]::ConvertFromUtf32(0x1F4F8)
 $EWarn    = [char]::ConvertFromUtf32(0x26A0)
+$EHour    = [char]::ConvertFromUtf32(0x23F3)
+$ECheck   = [char]::ConvertFromUtf32(0x2705)
+$EInfo    = [char]::ConvertFromUtf32(0x2139)
 
 function Read-Utf8Text([string]$Path) {
     return [System.IO.File]::ReadAllText($Path, [System.Text.Encoding]::UTF8)
+}
+
+function Write-Utf8Text([string]$Path, [string]$Content) {
+    $dir = Split-Path -Parent $Path
+    if ($dir -and -not (Test-Path $dir)) {
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    }
+    [System.IO.File]::WriteAllText($Path, $Content, $Utf8NoBom)
+}
+
+function Get-ResultadosEstado($DatosObj) {
+    $titulo = [string]$DatosObj.resultados.titulo
+    $esperaMontevideo = ($titulo -match '^(Vespertina|Nocturna)')
+    $esperadas = @("Nacional", "Provincia", "C$($ChOacute)rdoba", "Santa Fe", "Entre R$($ChIacute)os")
+    if ($esperaMontevideo) {
+        $esperadas += "Montevideo"
+    }
+
+    $publicadas = @()
+    $faltantes  = @()
+    foreach ($nom in $esperadas) {
+        $row = $DatosObj.resultados.quinielas | Where-Object { $_.nombre -eq $nom } | Select-Object -First 1
+        if ($row -and $row.estado -eq "publicado" -and $row.cabeza -match '^\d{4}$') {
+            $publicadas += "$nom=$($row.cabeza)"
+        } else {
+            $faltantes += $nom
+        }
+    }
+
+    return [ordered]@{
+        fecha      = [string]$DatosObj.fecha
+        titulo     = $titulo
+        firma      = ($publicadas -join "|")
+        publicadas = $publicadas
+        faltantes  = $faltantes
+        completo   = ($faltantes.Count -eq 0)
+    }
+}
+
+function Read-PrevEstado([string]$Path) {
+    if (-not $Path -or -not (Test-Path $Path)) { return $null }
+    try {
+        return (Read-Utf8Text $Path) | ConvertFrom-Json
+    } catch {
+        return $null
+    }
+}
+
+function Save-Estado([string]$Path, $Est) {
+    if (-not $Path) { return }
+    $obj = [ordered]@{
+        fecha     = $Est.fecha
+        titulo    = $Est.titulo
+        firma     = $Est.firma
+        completo  = $Est.completo
+        faltantes = $Est.faltantes
+    }
+    Write-Utf8Text -Path $Path -Content ($obj | ConvertTo-Json -Depth 5)
+}
+
+$Datos = (Read-Utf8Text $DatosPath) | ConvertFrom-Json
+
+# Evaluation mode: decide quickly if we have new data worth rendering (avoids running Edge unnecessarily)
+if ($SoloEvaluar -and $Tipo -eq "resultados") {
+    $est = Get-ResultadosEstado -DatosObj $Datos
+    $prev = Read-PrevEstado -Path $EstadoPath
+    $mismoTurno = ($prev -and $prev.fecha -eq $est.fecha -and $prev.titulo -eq $est.titulo)
+    $hayDatos = ($est.publicadas.Count -gt 0) -and ($Datos.es_ejemplo -ne $true)
+    $cambio = (-not $mismoTurno) -or ([string]$prev.firma -ne [string]$est.firma)
+    $yaCompleto = ($mismoTurno -and ($prev.completo -eq $true))
+
+    if ($yaCompleto) {
+        Write-Output "DECISION=ya_completo"
+    } elseif ($hayDatos -and $cambio) {
+        Write-Output "DECISION=enviar"
+    } elseif (-not $hayDatos) {
+        Write-Output "DECISION=sin_datos"
+    } else {
+        Write-Output "DECISION=sin_cambios"
+    }
+    Write-Output "FALTANTES=$($est.faltantes -join ', ')"
+    Write-Output "COMPLETO=$($est.completo)"
+    exit 0
 }
 
 # Load credentials from env vars (GitHub Actions Secrets) or config/telegram.json
@@ -43,7 +134,6 @@ if (-not $Simular -and ([string]::IsNullOrWhiteSpace($BotToken) -or [string]::Is
     throw "Faltan TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID (definilos en GitHub Secrets o en config\telegram.json)."
 }
 
-$Datos = (Read-Utf8Text $DatosPath) | ConvertFrom-Json
 $OutDir = Join-Path (Join-Path $Root "salida") $Datos.fecha
 
 $MapaArchivos = @{
@@ -111,25 +201,68 @@ function Send-TelegramText([string]$Token, [string]$Chat, [string]$Text) {
     }
 }
 
+function Deliver-Notice([string]$Text) {
+    if ($Simular) {
+        Write-Output "[SIMULACION AVISO] $Text"
+    } else {
+        Send-TelegramText -Token $BotToken -Chat $ChatId -Text $Text
+    }
+}
+
 $Enviados = 0
 foreach ($t in $ListaTipos) {
-    # Skip unverified/empty resultados when running on automatic schedule
-    if ($t -eq "resultados" -and $SoloSiPublicado) {
+    $estRes = $null
+    $notaSeguimiento = ""
+
+    # Smart partial-results & retry handling for resultados
+    if ($t -eq "resultados" -and ($SoloSiPublicado -or $EstadoPath)) {
+        $estRes = Get-ResultadosEstado -DatosObj $Datos
+        $prev = Read-PrevEstado -Path $EstadoPath
+        $mismoTurno = ($prev -and $prev.fecha -eq $estRes.fecha -and $prev.titulo -eq $estRes.titulo)
+
         if ($Datos.es_ejemplo -eq $true) {
             Write-Output "[OMITIDO] No se envia resultados porque es_ejemplo=true."
             continue
         }
-        $prov = $Datos.resultados.quinielas | Where-Object { $_.nombre -eq "Provincia" } | Select-Object -First 1
-        $nac  = $Datos.resultados.quinielas | Where-Object { $_.nombre -eq "Nacional" } | Select-Object -First 1
-        $provOk = ($prov -and $prov.estado -eq "publicado" -and $prov.cabeza -match '^\d{4}$')
-        $nacOk  = ($nac -and $nac.estado -eq "publicado" -and $nac.cabeza -match '^\d{4}$')
-        if (-not ($provOk -or $nacOk)) {
-            $aviso = "$EWarn Todav$($ChIacute)a no salieron los resultados de $($Datos.resultados.titulo) ($($Datos.etiqueta_fecha))."
-            Write-Output "[OMITIDO] $aviso"
-            if (-not $Simular) {
-                Send-TelegramText -Token $BotToken -Chat $ChatId -Text $aviso
+
+        if ($mismoTurno -and ($prev.completo -eq $true)) {
+            Write-Output "[OMITIDO] $($estRes.titulo) ya fue enviado completo."
+            continue
+        }
+
+        # Zero published results yet
+        if ($estRes.publicadas.Count -eq 0) {
+            if (-not $EsReintento) {
+                Deliver-Notice "$EHour Todav$($ChIacute)a no salieron resultados de $($estRes.titulo) ($($Datos.etiqueta_fecha)). Vuelvo a revisar en 10 min."
+            } elseif ($EsUltimoIntento) {
+                Deliver-Notice "$EInfo Finaliz$($ChOacute) el seguimiento de $($estRes.titulo): no se publicaron resultados hoy."
+            } else {
+                Write-Output "[OMITIDO] Sigue sin resultados de $($estRes.titulo). Se volvera a revisar en 10 min."
+            }
+            Save-Estado -Path $EstadoPath -Est $estRes
+            continue
+        }
+
+        # No new quiniela since last sent message
+        if ($mismoTurno -and ([string]$prev.firma -eq [string]$estRes.firma)) {
+            if ($EsUltimoIntento -and $estRes.faltantes.Count -gt 0) {
+                Deliver-Notice "$EInfo Finaliz$($ChOacute) el seguimiento de $($estRes.titulo). Quedaron sin publicar: $($estRes.faltantes -join ', ')."
+            } else {
+                Write-Output "[OMITIDO] Sin novedades en $($estRes.titulo) desde el ultimo envio. Faltan: $($estRes.faltantes -join ', ')."
             }
             continue
+        }
+
+        # Prepare follow-up status note
+        if ($estRes.faltantes.Count -gt 0) {
+            $listaFalt = $estRes.faltantes -join ", "
+            if ($EsUltimoIntento) {
+                $notaSeguimiento = "$EInfo Finaliz$($ChOacute) el seguimiento de $($estRes.titulo). Quedaron sin publicar: $listaFalt."
+            } else {
+                $notaSeguimiento = "$EHour Resultados parciales enviados. Faltan: $listaFalt. Vuelvo a revisar en 10 min."
+            }
+        } elseif ($EsReintento -or $mismoTurno) {
+            $notaSeguimiento = "$ECheck $([char]0x00A1)Listo! Ya se publicaron todos los resultados de $($estRes.titulo)."
         }
     }
 
@@ -153,13 +286,20 @@ foreach ($t in $ListaTipos) {
         Write-Output "Enviando $t por Telegram..."
         Send-TelegramPhoto -Token $BotToken -Chat $ChatId -PngPath $pngPath -Caption $photoCaption
         Start-Sleep -Milliseconds 400
-        # Telegram text message limit is 4096 chars
         if ($copyText.Length -gt 4000) {
             $copyText = $copyText.Substring(0, 4000)
         }
         Send-TelegramText -Token $BotToken -Chat $ChatId -Text $copyText
         Start-Sleep -Milliseconds 500
         Write-Output "  [OK] $t enviado."
+    }
+
+    if ($notaSeguimiento) {
+        Deliver-Notice $notaSeguimiento
+    }
+
+    if ($estRes -and $EstadoPath) {
+        Save-Estado -Path $EstadoPath -Est $estRes
     }
     $Enviados++
 }

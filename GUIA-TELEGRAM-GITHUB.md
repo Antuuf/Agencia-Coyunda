@@ -61,13 +61,13 @@ Con esta configuración **no necesitás tener la PC prendida**: GitHub Actions g
 | Horario (ART) | Días | Qué te llega |
 |---|---|---|
 | **08:30 hs** | Todos los días | Efeméride + Atrasados/Favoritos + Pozos |
-| **10:35 hs** | Lun a Sáb | Resultados **La Previa** |
-| **12:25 hs** | Lun a Sáb | Resultados **La Primera** |
-| **15:25 hs** | Lun a Sáb | Resultados **Matutina** |
-| **18:25 hs** | Lun a Sáb | Resultados **Vespertina** |
-| **21:30 hs** | Lun a Sáb | Resultados **Nocturna** |
+| **10:35 hs** (+ reintentos 10:45, 10:55, 11:05) | Lun a Sáb | Resultados **La Previa** |
+| **12:25 hs** (+ reintentos 12:35, 12:45, 12:55) | Lun a Sáb | Resultados **La Primera** |
+| **15:25 hs** (+ reintentos 15:35, 15:45, 15:55) | Lun a Sáb | Resultados **Matutina** |
+| **18:25 hs** (+ reintentos 18:35, 18:45, 18:55) | Lun a Sáb | Resultados **Vespertina** |
+| **21:30 hs** (+ reintentos 21:40, 21:50, 22:00) | Lun a Sáb | Resultados **Nocturna** |
 
-> Los horarios programados de GitHub Actions pueden correrse unos minutos (es normal en el plan gratuito). Si un turno todavía no publicó `Nacional` ni `Provincia`, el bot te manda un aviso corto en vez de una placa vacía.
+> Si al horario inicial faltan algunas quinielas, te envía los resultados que ya están y **vuelve a revisar cada 10 minutos** (hasta 3 reintentos). Solo reenvía la placa cuando aparece algún número nuevo, y si ya estaban todos publicados los reintentos se cortan solos en segundos para no gastar minutos ni repetir mensajes.
 
 ## Probar el envío desde tu PC (opcional)
 
