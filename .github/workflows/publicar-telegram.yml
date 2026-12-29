@@ -1,28 +1,8 @@
 name: Enviar placas a Telegram
 
 on:
-  schedule:
-    # Horarios en UTC (Argentina = UTC-3, sin horario de verano)
-    # 06:00 ART todos los dias -> Efemeride + Atrasados + Pozos
-    - cron: '0 9 * * *'
-
-    # La Previa (10:15 hs ART) -> revisa 10:35, 10:45, 10:55 y 11:05 ART (lun a sab)
-    - cron: '35,45,55 13 * * 1-6'
-    - cron: '5 14 * * 1-6'
-
-    # La Primera (12:00 hs ART) -> revisa 12:25, 12:35, 12:45 y 12:55 ART (lun a sab)
-    - cron: '25,35,45,55 15 * * 1-6'
-
-    # Matutina (15:00 hs ART) -> revisa 15:25, 15:35, 15:45 y 15:55 ART (lun a sab)
-    - cron: '25,35,45,55 18 * * 1-6'
-
-    # Vespertina (18:00 hs ART) -> revisa 18:25, 18:35, 18:45 y 18:55 ART (lun a sab)
-    - cron: '25,35,45,55 21 * * 1-6'
-
-    # Nocturna (21:00 hs ART = 00:00 UTC dia siguiente) -> revisa 21:30, 21:40, 21:50 y 22:00 ART (lun a sab)
-    - cron: '30,40,50 0 * * 0,2-6'
-    - cron: '0 1 * * 0,2-6'
-
+  # Los horarios exactos (hora Argentina) los dispara cron-job.org via workflow_dispatch con automatico=true.
+  # Se quito on: schedule para evitar retrasos y envios fuera de hora de GitHub Actions.
   workflow_dispatch:
     inputs:
       modo:
@@ -86,94 +66,40 @@ jobs:
           $soloPub     = "false"
           $fueraVentana = "false"
 
-          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
-            $modo  = "${{ inputs.modo }}"
-            $turno = "${{ inputs.turno }}"
-            if ("${{ inputs.automatico }}" -eq "true") {
-              $soloPub = "true"
-              if ($modo -eq "resultados") {
-                switch ($turno) {
-                  "Previa" {
-                    if ($minOfDay -ge (10*60 + 40)) { $esReintento = "true" }
-                    if ($minOfDay -ge (11*60))      { $esUltimo = "true" }
-                    if ($minOfDay -lt (10*60 + 15) -or $minOfDay -gt (12*60 + 15)) { $fueraVentana = "true" }
-                  }
-                  "Primera" {
-                    if ($minOfDay -ge (12*60 + 30)) { $esReintento = "true" }
-                    if ($minOfDay -ge (12*60 + 50)) { $esUltimo = "true" }
-                    if ($minOfDay -lt (12*60) -or $minOfDay -gt (14*60 + 30)) { $fueraVentana = "true" }
-                  }
-                  "Matutina" {
-                    if ($minOfDay -ge (15*60 + 30)) { $esReintento = "true" }
-                    if ($minOfDay -ge (15*60 + 50)) { $esUltimo = "true" }
-                    if ($minOfDay -lt (15*60) -or $minOfDay -gt (17*60 + 30)) { $fueraVentana = "true" }
-                  }
-                  "Vespertina" {
-                    if ($minOfDay -ge (18*60 + 30)) { $esReintento = "true" }
-                    if ($minOfDay -ge (18*60 + 50)) { $esUltimo = "true" }
-                    if ($minOfDay -lt (18*60) -or $minOfDay -gt (20*60 + 30)) { $fueraVentana = "true" }
-                  }
-                  "Nocturna" {
-                    if ($minOfDay -ge (21*60 + 35)) { $esReintento = "true" }
-                    if ($minOfDay -ge (21*60 + 55)) { $esUltimo = "true" }
-                    if ($minOfDay -lt (21*60) -or $minOfDay -gt (23*60 + 30)) { $fueraVentana = "true" }
-                  }
-                }
-              } elseif ($modo -eq "manana") {
-                if ($minOfDay -lt (5*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
-              }
-            }
-          } else {
+          $modo  = "${{ inputs.modo }}"
+          $turno = "${{ inputs.turno }}"
+          if ("${{ inputs.automatico }}" -eq "true") {
             $soloPub = "true"
-            $sched = "${{ github.event.schedule }}"
-            switch ($sched) {
-              "0 9 * * *"           {
-                $modo = "manana"; $turno = "ultimo"
-                if ($minOfDay -lt (5*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
+            if ($modo -eq "resultados") {
+              switch ($turno) {
+                "Previa" {
+                  if ($minOfDay -ge (10*60 + 40)) { $esReintento = "true" }
+                  if ($minOfDay -ge (11*60))      { $esUltimo = "true" }
+                  if ($minOfDay -lt (10*60 + 15) -or $minOfDay -gt (12*60 + 15)) { $fueraVentana = "true" }
+                }
+                "Primera" {
+                  if ($minOfDay -ge (12*60 + 30)) { $esReintento = "true" }
+                  if ($minOfDay -ge (12*60 + 50)) { $esUltimo = "true" }
+                  if ($minOfDay -lt (12*60) -or $minOfDay -gt (14*60 + 30)) { $fueraVentana = "true" }
+                }
+                "Matutina" {
+                  if ($minOfDay -ge (15*60 + 30)) { $esReintento = "true" }
+                  if ($minOfDay -ge (15*60 + 50)) { $esUltimo = "true" }
+                  if ($minOfDay -lt (15*60) -or $minOfDay -gt (17*60 + 30)) { $fueraVentana = "true" }
+                }
+                "Vespertina" {
+                  if ($minOfDay -ge (18*60 + 30)) { $esReintento = "true" }
+                  if ($minOfDay -ge (18*60 + 50)) { $esUltimo = "true" }
+                  if ($minOfDay -lt (18*60) -or $minOfDay -gt (20*60 + 30)) { $fueraVentana = "true" }
+                }
+                "Nocturna" {
+                  if ($minOfDay -ge (21*60 + 35)) { $esReintento = "true" }
+                  if ($minOfDay -ge (21*60 + 55)) { $esUltimo = "true" }
+                  if ($minOfDay -lt (21*60) -or $minOfDay -gt (23*60 + 30)) { $fueraVentana = "true" }
+                }
               }
-
-              "35,45,55 13 * * 1-6" {
-                $modo = "resultados"; $turno = "Previa"
-                if ($minOfDay -ge (10*60 + 40)) { $esReintento = "true" }
-                if ($minOfDay -lt (10*60 + 15) -or $minOfDay -gt (12*60 + 15)) { $fueraVentana = "true" }
-              }
-              "5 14 * * 1-6"        {
-                $modo = "resultados"; $turno = "Previa"; $esReintento = "true"; $esUltimo = "true"
-                if ($minOfDay -lt (10*60 + 15) -or $minOfDay -gt (12*60 + 15)) { $fueraVentana = "true" }
-              }
-
-              "25,35,45,55 15 * * 1-6" {
-                $modo = "resultados"; $turno = "Primera"
-                if ($minOfDay -ge (12*60 + 30)) { $esReintento = "true" }
-                if ($minOfDay -ge (12*60 + 50)) { $esUltimo = "true" }
-                if ($minOfDay -lt (12*60) -or $minOfDay -gt (14*60 + 30)) { $fueraVentana = "true" }
-              }
-
-              "25,35,45,55 18 * * 1-6" {
-                $modo = "resultados"; $turno = "Matutina"
-                if ($minOfDay -ge (15*60 + 30)) { $esReintento = "true" }
-                if ($minOfDay -ge (15*60 + 50)) { $esUltimo = "true" }
-                if ($minOfDay -lt (15*60) -or $minOfDay -gt (17*60 + 30)) { $fueraVentana = "true" }
-              }
-
-              "25,35,45,55 21 * * 1-6" {
-                $modo = "resultados"; $turno = "Vespertina"
-                if ($minOfDay -ge (18*60 + 30)) { $esReintento = "true" }
-                if ($minOfDay -ge (18*60 + 50)) { $esUltimo = "true" }
-                if ($minOfDay -lt (18*60) -or $minOfDay -gt (20*60 + 30)) { $fueraVentana = "true" }
-              }
-
-              "30,40,50 0 * * 0,2-6" {
-                $modo = "resultados"; $turno = "Nocturna"
-                if ($minOfDay -ge (21*60 + 35)) { $esReintento = "true" }
-                if ($minOfDay -lt (21*60) -or $minOfDay -gt (23*60 + 30)) { $fueraVentana = "true" }
-              }
-              "0 1 * * 0,2-6"        {
-                $modo = "resultados"; $turno = "Nocturna"; $esReintento = "true"; $esUltimo = "true"
-                if ($minOfDay -lt (21*60) -or $minOfDay -gt (23*60 + 30)) { $fueraVentana = "true" }
-              }
-
-              default { $modo = "resultados"; $turno = "ultimo" }
+            } elseif ($modo -eq "manana") {
+              if ($minOfDay -lt (5*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
             }
           }
 

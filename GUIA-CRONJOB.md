@@ -49,8 +49,7 @@ Con **[cron-job.org](https://cron-job.org)** (100% gratis) los trabajos se dispa
 
 ---
 
-## Paso 3 — Probar y apagar el `schedule` de GitHub
+## Paso 3 — Estado actual
 
-1. En `cron-job.org`, tocá **Test run** en uno de los trabajos (debe responder HTTP **`204`**).
-2. Confirmá en GitHub Actions que disparó y te llegó a Telegram.
-3. Avisame y **quitamos el bloque `on: schedule`** de `.github/workflows/publicar-telegram.yml` para que quede 100% manejado por `cron-job.org` con puntualidad exacta.
+- ✅ `on: schedule` de GitHub ya fue desactivado: todos los horarios corren **100% puntuales desde `cron-job.org`**.
+- Los disparos manuales desde **Actions → Run workflow** siguen disponibles cuando necesites enviar algo a mano (`automatico: false`).
