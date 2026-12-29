@@ -171,6 +171,8 @@ foreach ($j in $Jurisdicciones) {
         if ($j.slug -eq "uruguaya") {
             $txtU = Strip-Html $html
             $parsed = @{}
+            $FechaAyerLargo = "$($Now.AddDays(-1).Day) de $($MesesEs[$Now.AddDays(-1).Month]) de $($Now.AddDays(-1).Year)"
+            $FechaAyerSlash = $Now.AddDays(-1).ToString("dd/MM/yyyy")
             $mDirect = [regex]::Match($txtU, "ultimo turno disponible es la\s+(Matutina|Vespertina|Nocturna)\s+del\s+([^y]+?)\s+y tiene como cabeza el\s+(\d{4})", "IgnoreCase")
             if (-not $mDirect.Success) {
                 $mDirect = [regex]::Match($txtU, "turno disponible es la\s+(Matutina|Vespertina|Nocturna)\s+del\s+(\d{1,2}\s+de\s+[a-z]+\s+de\s+\d{4})\s+y tiene como cabeza el\s+(\d{4})", "IgnoreCase")
@@ -179,13 +181,16 @@ foreach ($j in $Jurisdicciones) {
                 $tnRaw = $mDirect.Groups[1].Value.Trim()
                 $fecU  = $mDirect.Groups[2].Value.Trim()
                 $cabU  = $mDirect.Groups[3].Value.Trim()
-                if ($fecU -eq $FechaTextoLargo) {
+                $esHoy = ($fecU -eq $FechaTextoLargo)
+                $esAyerNoct = ($tnRaw -ieq "Nocturna" -and $Turno -eq "Nocturna" -and $Now.Hour -lt 9 -and $fecU -eq $FechaAyerLargo)
+                if ($esHoy -or $esAyerNoct) {
                     $tnAr = if ($tnRaw -ieq "Nocturna") { "Nocturna" } else { "Matutina" }
                     $parsed[$tnAr] = $cabU
                 }
             }
-            # Fallback if page header shows today's date with "Matutina · Cabeza XXXX" or "Nocturna · Cabeza XXXX"
-            if ($txtU -match [regex]::Escape($Now.ToString("dd/MM/yyyy"))) {
+            # Fallback if page header shows today's date (or yesterday's when checking Nocturna after midnight)
+            $fechaHeaderOk = ($txtU -match [regex]::Escape($Now.ToString("dd/MM/yyyy"))) -or ($Turno -eq "Nocturna" -and $Now.Hour -lt 9 -and $txtU -match [regex]::Escape($FechaAyerSlash))
+            if ($fechaHeaderOk) {
                 foreach ($tnU in @("Matutina", "Vespertina", "Nocturna")) {
                     $mu = [regex]::Match($txtU, "$tnU\s+$ChMid\s+Cabeza\s+(\d{4})")
                     if ($mu.Success) {

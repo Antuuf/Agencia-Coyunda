@@ -79,6 +79,7 @@ jobs:
           $esReintento = "false"
           $esUltimo    = "false"
           $soloPub     = "false"
+          $fueraVentana = "false"
 
           if ("${{ github.event_name }}" -eq "workflow_dispatch") {
             $modo  = "${{ inputs.modo }}"
@@ -87,56 +88,70 @@ jobs:
             $soloPub = "true"
             $sched = "${{ github.event.schedule }}"
             switch ($sched) {
-              "30 11 * * *"         { $modo = "manana";     $turno = "ultimo" }
+              "30 11 * * *"         {
+                $modo = "manana"; $turno = "ultimo"
+                if ($minOfDay -lt (7*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
+              }
 
               "35,45,55 13 * * 1-6" {
                 $modo = "resultados"; $turno = "Previa"
                 if ($minOfDay -ge (10*60 + 40)) { $esReintento = "true" }
+                if ($minOfDay -lt (10*60 + 15) -or $minOfDay -gt (12*60 + 15)) { $fueraVentana = "true" }
               }
               "5 14 * * 1-6"        {
                 $modo = "resultados"; $turno = "Previa"; $esReintento = "true"; $esUltimo = "true"
+                if ($minOfDay -lt (10*60 + 15) -or $minOfDay -gt (12*60 + 15)) { $fueraVentana = "true" }
               }
 
               "25,35,45,55 15 * * 1-6" {
                 $modo = "resultados"; $turno = "Primera"
                 if ($minOfDay -ge (12*60 + 30)) { $esReintento = "true" }
                 if ($minOfDay -ge (12*60 + 50)) { $esUltimo = "true" }
+                if ($minOfDay -lt (12*60) -or $minOfDay -gt (14*60 + 30)) { $fueraVentana = "true" }
               }
 
               "25,35,45,55 18 * * 1-6" {
                 $modo = "resultados"; $turno = "Matutina"
                 if ($minOfDay -ge (15*60 + 30)) { $esReintento = "true" }
                 if ($minOfDay -ge (15*60 + 50)) { $esUltimo = "true" }
+                if ($minOfDay -lt (15*60) -or $minOfDay -gt (17*60 + 30)) { $fueraVentana = "true" }
               }
 
               "25,35,45,55 21 * * 1-6" {
                 $modo = "resultados"; $turno = "Vespertina"
                 if ($minOfDay -ge (18*60 + 30)) { $esReintento = "true" }
                 if ($minOfDay -ge (18*60 + 50)) { $esUltimo = "true" }
+                if ($minOfDay -lt (18*60) -or $minOfDay -gt (20*60 + 30)) { $fueraVentana = "true" }
               }
 
               "30,40,50 0 * * 0,2-6" {
                 $modo = "resultados"; $turno = "Nocturna"
                 if ($minOfDay -ge (21*60 + 35)) { $esReintento = "true" }
+                if ($minOfDay -lt (21*60) -or $minOfDay -gt (23*60 + 30)) { $fueraVentana = "true" }
               }
               "0 1 * * 0,2-6"        {
                 $modo = "resultados"; $turno = "Nocturna"; $esReintento = "true"; $esUltimo = "true"
+                if ($minOfDay -lt (21*60) -or $minOfDay -gt (23*60 + 30)) { $fueraVentana = "true" }
               }
 
               default { $modo = "resultados"; $turno = "ultimo" }
             }
           }
 
-          Write-Output "Configuracion -> fecha=$fechaArg | modo=$modo | turno=$turno | soloPub=$soloPub | reintento=$esReintento | ultimo=$esUltimo"
+          if ($fueraVentana -eq "true") {
+            Write-Output "[OMITIDO] Cron retrasado fuera de ventana horaria ($($nowArg.ToString('HH:mm')) ART) para $modo/$turno. Se cancela para no enviar tarde."
+          }
+          Write-Output "Configuracion -> fecha=$fechaArg | hora=$($nowArg.ToString('HH:mm')) | modo=$modo | turno=$turno | soloPub=$soloPub | reintento=$esReintento | ultimo=$esUltimo | fueraVentana=$fueraVentana"
           Add-Content -Path $env:GITHUB_OUTPUT -Value "fecha_arg=$fechaArg"
           Add-Content -Path $env:GITHUB_OUTPUT -Value "modo=$modo"
           Add-Content -Path $env:GITHUB_OUTPUT -Value "turno=$turno"
           Add-Content -Path $env:GITHUB_OUTPUT -Value "solo_pub=$soloPub"
           Add-Content -Path $env:GITHUB_OUTPUT -Value "es_reintento=$esReintento"
           Add-Content -Path $env:GITHUB_OUTPUT -Value "es_ultimo=$esUltimo"
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "fuera_ventana=$fueraVentana"
 
       - name: Restaurar estado (cache)
-        if: steps.cfg.outputs.solo_pub == 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana')
+        if: steps.cfg.outputs.fuera_ventana != 'true' && steps.cfg.outputs.solo_pub == 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana')
         uses: actions/cache/restore@v4
         with:
           path: .estado
@@ -146,7 +161,7 @@ jobs:
 
       - name: Chequear si ya fue enviado hoy
         id: precheck
-        if: steps.cfg.outputs.solo_pub == 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana')
+        if: steps.cfg.outputs.fuera_ventana != 'true' && steps.cfg.outputs.solo_pub == 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana')
         shell: powershell
         run: |
           $ya = "false"
@@ -176,7 +191,7 @@ jobs:
           Add-Content -Path $env:GITHUB_OUTPUT -Value "ya_completo=$ya"
 
       - name: Actualizar datos reales
-        if: steps.precheck.outputs.ya_completo != 'true'
+        if: steps.cfg.outputs.fuera_ventana != 'true' && steps.precheck.outputs.ya_completo != 'true'
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
@@ -184,7 +199,7 @@ jobs:
 
       - name: Evaluar si hay nuevos resultados para renderizar
         id: eval
-        if: steps.precheck.outputs.ya_completo != 'true' && steps.cfg.outputs.solo_pub == 'true' && steps.cfg.outputs.modo == 'resultados'
+        if: steps.cfg.outputs.fuera_ventana != 'true' && steps.precheck.outputs.ya_completo != 'true' && steps.cfg.outputs.solo_pub == 'true' && steps.cfg.outputs.modo == 'resultados'
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
@@ -195,7 +210,7 @@ jobs:
           Add-Content -Path $env:GITHUB_OUTPUT -Value "decision=$decision"
 
       - name: Generar placas PNG y textos
-        if: steps.precheck.outputs.ya_completo != 'true' && (steps.cfg.outputs.modo != 'resultados' || steps.cfg.outputs.solo_pub != 'true' || steps.eval.outputs.decision == 'enviar')
+        if: steps.cfg.outputs.fuera_ventana != 'true' && steps.precheck.outputs.ya_completo != 'true' && (steps.cfg.outputs.modo != 'resultados' || steps.cfg.outputs.solo_pub != 'true' || steps.eval.outputs.decision == 'enviar')
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
@@ -210,7 +225,7 @@ jobs:
 
       - name: Enviar a Telegram
         id: send
-        if: steps.precheck.outputs.ya_completo != 'true'
+        if: steps.cfg.outputs.fuera_ventana != 'true' && steps.precheck.outputs.ya_completo != 'true'
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
@@ -225,16 +240,33 @@ jobs:
             & .\scripts\enviar-telegram.ps1 @params
           } else {
             & .\scripts\enviar-telegram.ps1 -Tipo "${{ steps.cfg.outputs.modo }}"
-            if ("${{ steps.cfg.outputs.solo_pub }}" -eq "true" -and "${{ steps.cfg.outputs.modo }}" -eq "manana") {
+            if ("${{ steps.cfg.outputs.modo }}" -eq "manana") {
               New-Item -ItemType Directory -Path ".estado" -Force | Out-Null
               @{ fecha = "${{ steps.cfg.outputs.fecha_arg }}"; enviado = $true } | ConvertTo-Json | Set-Content -Path ".estado\manana-enviado.json" -Encoding UTF8
+            } elseif ("${{ steps.cfg.outputs.modo }}" -eq "resultados" -and "${{ steps.cfg.outputs.turno }}" -ne "ultimo") {
+              # Save manual turno state so scheduled crons won't re-send what was already sent manually
+              $d = (Get-Content -Raw -Encoding UTF8 "data\datos-del-dia.json") | ConvertFrom-Json
+              $titulo = [string]$d.resultados.titulo
+              $dtF = [datetime]::ParseExact([string]$d.fecha, "yyyy-MM-dd", [System.Globalization.CultureInfo]::InvariantCulture)
+              $esperaMvd = ($titulo -match '^Nocturna') -or (($titulo -match '^Matutina') -and ($dtF.DayOfWeek -ne [DayOfWeek]::Saturday))
+              $esp = @("Nacional", "Provincia", "C$([char]0x00F3)rdoba", "Santa Fe", "Entre R$([char]0x00ED)os")
+              if ($esperaMvd) { $esp += "Montevideo" }
+              $pub = @(); $falt = @()
+              foreach ($n in $esp) {
+                $r = $d.resultados.quinielas | Where-Object { $_.nombre -eq $n } | Select-Object -First 1
+                if ($r -and $r.estado -eq "publicado" -and $r.cabeza -match '^\d{4}$') { $pub += "$n=$($r.cabeza)" } else { $falt += $n }
+              }
+              if ($pub.Count -gt 0) {
+                New-Item -ItemType Directory -Path ".estado" -Force | Out-Null
+                @{ fecha = [string]$d.fecha; titulo = $titulo; firma = ($pub -join "|"); completo = ($falt.Count -eq 0); faltantes = $falt } | ConvertTo-Json -Depth 5 | Set-Content -Path ".estado\estado-envio.json" -Encoding UTF8
+              }
             }
           }
           $tieneEstado = if ((Test-Path ".estado\estado-envio.json") -or (Test-Path ".estado\manana-enviado.json")) { "true" } else { "false" }
           Add-Content -Path $env:GITHUB_OUTPUT -Value "tiene_estado=$tieneEstado"
 
       - name: Guardar estado (cache)
-        if: steps.precheck.outputs.ya_completo != 'true' && steps.cfg.outputs.solo_pub == 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana') && steps.eval.outputs.decision != 'sin_cambios' && steps.send.outputs.tiene_estado == 'true'
+        if: steps.cfg.outputs.fuera_ventana != 'true' && steps.precheck.outputs.ya_completo != 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana') && steps.eval.outputs.decision != 'sin_cambios' && steps.send.outputs.tiene_estado == 'true'
         uses: actions/cache/save@v4
         with:
           path: .estado
