@@ -74,6 +74,37 @@ function Get-DiaKeyAscii([datetime]$Dt) {
     return $diasAscii[[int]$Dt.DayOfWeek]
 }
 
+function Test-PageDateMatches([string]$Html, [datetime]$ExpectedDt, [string[]]$MesesEs) {
+    # Inspect the main page text before historical draw lists to verify the page isn't still showing yesterday's date.
+    $txt = Strip-Html $Html
+    $idx = $txt.IndexOf("Previa ")
+    if ($idx -lt 0) { $idx = 0 }
+    $start = [Math]::Max(0, $idx - 350)
+    $len = [Math]::Min(900, $txt.Length - $start)
+    $snippet = $txt.Substring($start, $len)
+
+    $expSlash = $ExpectedDt.ToString("dd/MM/yyyy")
+    $expLong  = "$($ExpectedDt.Day) de $($MesesEs[$ExpectedDt.Month]) de $($ExpectedDt.Year)"
+
+    # If the page explicitly mentions today's date in the summary snippet, accept immediately.
+    if ($snippet -match [regex]::Escape($expSlash) -or $snippet -match [regex]::Escape($expLong)) {
+        return @{ ok = $true; motivo = "fecha confirmada ($expSlash)" }
+    }
+
+    # Check if the summary snippet explicitly mentions a different date (e.g. yesterday).
+    $mSlash = [regex]::Match($snippet, '\b(\d{2}/\d{2}/\d{4})\b')
+    if ($mSlash.Success -and $mSlash.Groups[1].Value -ne $expSlash) {
+        return @{ ok = $false; motivo = "la pagina muestra fecha $($mSlash.Groups[1].Value) (se esperaba $expSlash)" }
+    }
+    $mLong = [regex]::Match($snippet, '\b(\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+\d{4})\b', 'IgnoreCase')
+    if ($mLong.Success -and ($mLong.Groups[1].Value.ToLower() -ne $expLong.ToLower())) {
+        return @{ ok = $false; motivo = "la pagina muestra fecha $($mLong.Groups[1].Value) (se esperaba $expLong)" }
+    }
+
+    # No explicit date found in snippet: allow without false rejection.
+    return @{ ok = $true; motivo = "sin fecha explicita en encabezado" }
+}
+
 function Parse-QuinielaToday([string]$Html) {
     $txt = Strip-Html $Html
     $res = @{}
@@ -166,6 +197,15 @@ foreach ($j in $Jurisdicciones) {
     try {
         $html = Fetch-Page $url
         $parsed = Parse-QuinielaToday $html
+        # Reject stale summary strips for Argentine quinielas when page explicitly reports another date
+        if ($j.slug -ne "uruguaya" -and $parsed.Count -gt 0) {
+            $fechaEsperadaDt = if ($Turno -eq "Nocturna" -and $Now.Hour -lt 9) { $Now.AddDays(-1) } else { $Now }
+            $chk = Test-PageDateMatches -Html $html -ExpectedDt $fechaEsperadaDt -MesesEs $MesesEs
+            if (-not $chk.ok) {
+                Write-Output "  [AVISO] $($j.nombre): descartado por fecha - $($chk.motivo)"
+                $parsed = @{}
+            }
+        }
         # Uruguaya page reports the 15:00 draw sometimes as "Matutina" and sometimes as "Vespertina" (same draw).
         # In Argentine agencies (Agencia Polosky), Montevideo plays in Matutina (15:00, Mon-Fri) and Nocturna (21:00, Mon-Sat).
         if ($j.slug -eq "uruguaya") {
@@ -458,9 +498,10 @@ if ($MismaFecha -and $Datos.efemeride -and ($Datos.efemeride.manual -eq $true)) 
 
 # Build updated JSON object
 $Actualizado = [ordered]@{
-    _nota           = "Actualizado automaticamente desde numerosenvivo.com.ar y jugandoonline.com.ar ($($Now.ToString('yyyy-MM-dd HH:mm:ss'))). Favoritos editables a mano; agrega `"manual`": true dentro de efemeride para fijarla."
+    _nota           = "Actualizado automaticamente desde numerosenvivo.com.ar y jugandoonline.com.ar ($($Now.ToString('yyyy-MM-dd HH:mm:ss')) ART). Favoritos editables a mano; agrega `"manual`": true dentro de efemeride para fijarla."
     es_ejemplo      = (-not $AlgunResultado)
     fecha           = $FechaIso
+    actualizado_art = $Now.ToString("yyyy-MM-dd HH:mm:ss")
     etiqueta_fecha  = $FechaEtiqueta
     fuente          = "numerosenvivo.com.ar"
     resultados      = [ordered]@{

@@ -49,6 +49,11 @@ on:
           - Matutina
           - Vespertina
           - Nocturna
+      automatico:
+        description: 'Usar control de horario, reintentos y anti-duplicado (para cron-job.org)'
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: agencia-polosky-telegram
@@ -84,6 +89,40 @@ jobs:
           if ("${{ github.event_name }}" -eq "workflow_dispatch") {
             $modo  = "${{ inputs.modo }}"
             $turno = "${{ inputs.turno }}"
+            if ("${{ inputs.automatico }}" -eq "true") {
+              $soloPub = "true"
+              if ($modo -eq "resultados") {
+                switch ($turno) {
+                  "Previa" {
+                    if ($minOfDay -ge (10*60 + 40)) { $esReintento = "true" }
+                    if ($minOfDay -ge (11*60))      { $esUltimo = "true" }
+                    if ($minOfDay -lt (10*60 + 15) -or $minOfDay -gt (12*60 + 15)) { $fueraVentana = "true" }
+                  }
+                  "Primera" {
+                    if ($minOfDay -ge (12*60 + 30)) { $esReintento = "true" }
+                    if ($minOfDay -ge (12*60 + 50)) { $esUltimo = "true" }
+                    if ($minOfDay -lt (12*60) -or $minOfDay -gt (14*60 + 30)) { $fueraVentana = "true" }
+                  }
+                  "Matutina" {
+                    if ($minOfDay -ge (15*60 + 30)) { $esReintento = "true" }
+                    if ($minOfDay -ge (15*60 + 50)) { $esUltimo = "true" }
+                    if ($minOfDay -lt (15*60) -or $minOfDay -gt (17*60 + 30)) { $fueraVentana = "true" }
+                  }
+                  "Vespertina" {
+                    if ($minOfDay -ge (18*60 + 30)) { $esReintento = "true" }
+                    if ($minOfDay -ge (18*60 + 50)) { $esUltimo = "true" }
+                    if ($minOfDay -lt (18*60) -or $minOfDay -gt (20*60 + 30)) { $fueraVentana = "true" }
+                  }
+                  "Nocturna" {
+                    if ($minOfDay -ge (21*60 + 35)) { $esReintento = "true" }
+                    if ($minOfDay -ge (21*60 + 55)) { $esUltimo = "true" }
+                    if ($minOfDay -lt (21*60) -or $minOfDay -gt (23*60 + 30)) { $fueraVentana = "true" }
+                  }
+                }
+              } elseif ($modo -eq "manana") {
+                if ($minOfDay -lt (7*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
+              }
+            }
           } else {
             $soloPub = "true"
             $sched = "${{ github.event.schedule }}"
@@ -196,6 +235,27 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           & .\scripts\actualizar-datos.ps1 -Turno "${{ steps.cfg.outputs.turno }}"
+
+      - name: Validar fechas y datos antes de generar placas
+        id: validate
+        if: steps.cfg.outputs.fuera_ventana != 'true' && steps.precheck.outputs.ya_completo != 'true'
+        shell: powershell
+        run: |
+          $params = @{ Tipo = "${{ steps.cfg.outputs.modo }}" }
+          if ("${{ steps.cfg.outputs.solo_pub }}" -eq "true") {
+            $params.ModoAutomatico = $true
+          }
+          & .\scripts\validar-datos.ps1 @params
+          if ($LASTEXITCODE -ne 0) {
+            if ($env:TELEGRAM_BOT_TOKEN -and $env:TELEGRAM_CHAT_ID) {
+              try {
+                $msg = "$([char]::ConvertFromUtf32(0x26A0)) Validaci$([char]0x00F3)n fallida en Agencia Polosky (run $($env:GITHUB_RUN_ID)) para ${{ steps.cfg.outputs.modo }}/${{ steps.cfg.outputs.turno }}. No se enviaron placas con datos dudosos."
+                $payload = @{ chat_id = $env:TELEGRAM_CHAT_ID; text = $msg } | ConvertTo-Json
+                Invoke-RestMethod -Uri "https://api.telegram.org/bot$($env:TELEGRAM_BOT_TOKEN)/sendMessage" -Method Post -ContentType "application/json; charset=utf-8" -Body ([System.Text.Encoding]::UTF8.GetBytes($payload)) | Out-Null
+              } catch {}
+            }
+            exit 1
+          }
 
       - name: Evaluar si hay nuevos resultados para renderizar
         id: eval
