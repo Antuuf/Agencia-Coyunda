@@ -169,8 +169,6 @@ $PieCopy = @(
     "$EClock Horario: $($Agencia.horario)",
     "$EPhone Tel / WhatsApp: $($Agencia.telefono)",
     "",
-    "$($Agencia.juego_responsable)",
-    "",
     "$($Agencia.hashtags_base)"
 ) -join $NL
 
@@ -183,7 +181,13 @@ foreach ($t in $Tipos) {
             $tpl = Read-Utf8Text (Join-Path $TemplatesDir "resultados.html")
             $filas = New-Object System.Text.StringBuilder
             $lineasCopy = New-Object System.Text.StringBuilder
+            $cantFilas = 0
             foreach ($q in $Datos.resultados.quinielas) {
+                # Omit Montevideo entirely (image and text) when there is no draw for this turno
+                if ($q.nombre -eq "Montevideo" -and [string]$q.detalle -match 'Sin sorteo') {
+                    continue
+                }
+                $cantFilas++
                 $esPend = ($q.estado -eq "pendiente") -or ($q.cabeza -match "-")
                 $rowClass = if ($esPend) { "row pendiente" } else { "row" }
                 $sueno = Get-Sueno -Numero $q.cabeza -SuenosObj $Suenos
@@ -211,7 +215,9 @@ foreach ($t in $Tipos) {
                     [void]$lineasCopy.AppendLine("$ECal $($q.nombre): Pendiente")
                 }
             }
+            $rowsClass = if ($cantFilas -le 5) { "rows-5" } else { "" }
             $html = Apply-BaseTokens -Html $tpl -Agencia $Agencia -Datos $Datos
+            $html = $html.Replace("{{ROWS_CLASS}}", $rowsClass)
             $html = $html.Replace("{{TITULO}}", (Html-Encode $Datos.resultados.titulo))
             $html = $html.Replace("{{SUBTITULO}}", (Html-Encode $Datos.resultados.subtitulo))
             $html = $html.Replace("{{FILAS_QUINIELAS}}", $filas.ToString())
