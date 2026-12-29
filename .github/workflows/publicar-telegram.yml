@@ -196,6 +196,7 @@ jobs:
           }
 
       - name: Enviar a Telegram
+        id: send
         if: steps.precheck.outputs.ya_completo != 'true'
         shell: powershell
         run: |
@@ -212,9 +213,11 @@ jobs:
           } else {
             & .\scripts\enviar-telegram.ps1 -Tipo "${{ steps.cfg.outputs.modo }}"
           }
+          $tieneEstado = if (Test-Path ".estado\estado-envio.json") { "true" } else { "false" }
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "tiene_estado=$tieneEstado"
 
       - name: Guardar estado del turno (cache)
-        if: steps.precheck.outputs.ya_completo != 'true' && steps.cfg.outputs.solo_pub == 'true' && steps.cfg.outputs.modo == 'resultados' && steps.eval.outputs.decision != 'sin_cambios' && hashFiles('.estado/estado-envio.json') != ''
+        if: steps.precheck.outputs.ya_completo != 'true' && steps.cfg.outputs.solo_pub == 'true' && steps.cfg.outputs.modo == 'resultados' && steps.eval.outputs.decision != 'sin_cambios' && steps.send.outputs.tiene_estado == 'true'
         uses: actions/cache/save@v4
         with:
           path: .estado
