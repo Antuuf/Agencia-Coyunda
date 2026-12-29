@@ -185,8 +185,7 @@ foreach ($t in $Tipos) {
             $lineasCopy = New-Object System.Text.StringBuilder
             foreach ($q in $Datos.resultados.quinielas) {
                 $esPend = ($q.estado -eq "pendiente") -or ($q.cabeza -match "-")
-                $esProv = ($q.nombre -eq "Provincia")
-                $rowClass = if ($esPend) { "row pendiente" } elseif ($esProv) { "row destacada" } else { "row" }
+                $rowClass = if ($esPend) { "row pendiente" } else { "row" }
                 $sueno = Get-Sueno -Numero $q.cabeza -SuenosObj $Suenos
                 $detTag = if ($q.detalle) { "<span class='q-det'>$(Html-Encode $q.detalle)</span>" } else { "" }
                 $badge = if ($esPend) {
