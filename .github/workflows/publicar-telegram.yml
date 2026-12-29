@@ -135,30 +135,43 @@ jobs:
           Add-Content -Path $env:GITHUB_OUTPUT -Value "es_reintento=$esReintento"
           Add-Content -Path $env:GITHUB_OUTPUT -Value "es_ultimo=$esUltimo"
 
-      - name: Restaurar estado del turno (cache)
-        if: steps.cfg.outputs.solo_pub == 'true' && steps.cfg.outputs.modo == 'resultados'
+      - name: Restaurar estado (cache)
+        if: steps.cfg.outputs.solo_pub == 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana')
         uses: actions/cache/restore@v4
         with:
           path: .estado
-          key: envios-${{ steps.cfg.outputs.fecha_arg }}-${{ steps.cfg.outputs.turno }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: envios-${{ steps.cfg.outputs.fecha_arg }}-${{ steps.cfg.outputs.modo }}-${{ steps.cfg.outputs.turno }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            envios-${{ steps.cfg.outputs.fecha_arg }}-${{ steps.cfg.outputs.turno }}-
+            envios-${{ steps.cfg.outputs.fecha_arg }}-${{ steps.cfg.outputs.modo }}-${{ steps.cfg.outputs.turno }}-
 
-      - name: Chequear si el turno ya fue enviado completo
+      - name: Chequear si ya fue enviado hoy
         id: precheck
-        if: steps.cfg.outputs.solo_pub == 'true' && steps.cfg.outputs.modo == 'resultados'
+        if: steps.cfg.outputs.solo_pub == 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana')
         shell: powershell
         run: |
           $ya = "false"
-          $p = ".estado\estado-envio.json"
-          if (Test-Path $p) {
-            try {
-              $st = (Get-Content -Raw -Encoding UTF8 $p) | ConvertFrom-Json
-              if ($st.fecha -eq "${{ steps.cfg.outputs.fecha_arg }}" -and $st.completo -eq $true) {
-                $ya = "true"
-                Write-Output "Turno ${{ steps.cfg.outputs.turno }} ya enviado completo hoy. Se omite ejecucion."
-              }
-            } catch {}
+          if ("${{ steps.cfg.outputs.modo }}" -eq "manana") {
+            $pm = ".estado\manana-enviado.json"
+            if (Test-Path $pm) {
+              try {
+                $stm = (Get-Content -Raw -Encoding UTF8 $pm) | ConvertFrom-Json
+                if ($stm.fecha -eq "${{ steps.cfg.outputs.fecha_arg }}" -and $stm.enviado -eq $true) {
+                  $ya = "true"
+                  Write-Output "Placas de la manana (efemeride, atrasados, pozos) ya enviadas hoy. Se omite."
+                }
+              } catch {}
+            }
+          } else {
+            $p = ".estado\estado-envio.json"
+            if (Test-Path $p) {
+              try {
+                $st = (Get-Content -Raw -Encoding UTF8 $p) | ConvertFrom-Json
+                if ($st.fecha -eq "${{ steps.cfg.outputs.fecha_arg }}" -and $st.completo -eq $true) {
+                  $ya = "true"
+                  Write-Output "Turno ${{ steps.cfg.outputs.turno }} ya enviado completo hoy. Se omite ejecucion."
+                }
+              } catch {}
+            }
           }
           Add-Content -Path $env:GITHUB_OUTPUT -Value "ya_completo=$ya"
 
@@ -212,13 +225,17 @@ jobs:
             & .\scripts\enviar-telegram.ps1 @params
           } else {
             & .\scripts\enviar-telegram.ps1 -Tipo "${{ steps.cfg.outputs.modo }}"
+            if ("${{ steps.cfg.outputs.solo_pub }}" -eq "true" -and "${{ steps.cfg.outputs.modo }}" -eq "manana") {
+              New-Item -ItemType Directory -Path ".estado" -Force | Out-Null
+              @{ fecha = "${{ steps.cfg.outputs.fecha_arg }}"; enviado = $true } | ConvertTo-Json | Set-Content -Path ".estado\manana-enviado.json" -Encoding UTF8
+            }
           }
-          $tieneEstado = if (Test-Path ".estado\estado-envio.json") { "true" } else { "false" }
+          $tieneEstado = if ((Test-Path ".estado\estado-envio.json") -or (Test-Path ".estado\manana-enviado.json")) { "true" } else { "false" }
           Add-Content -Path $env:GITHUB_OUTPUT -Value "tiene_estado=$tieneEstado"
 
-      - name: Guardar estado del turno (cache)
-        if: steps.precheck.outputs.ya_completo != 'true' && steps.cfg.outputs.solo_pub == 'true' && steps.cfg.outputs.modo == 'resultados' && steps.eval.outputs.decision != 'sin_cambios' && steps.send.outputs.tiene_estado == 'true'
+      - name: Guardar estado (cache)
+        if: steps.precheck.outputs.ya_completo != 'true' && steps.cfg.outputs.solo_pub == 'true' && (steps.cfg.outputs.modo == 'resultados' || steps.cfg.outputs.modo == 'manana') && steps.eval.outputs.decision != 'sin_cambios' && steps.send.outputs.tiene_estado == 'true'
         uses: actions/cache/save@v4
         with:
           path: .estado
-          key: envios-${{ steps.cfg.outputs.fecha_arg }}-${{ steps.cfg.outputs.turno }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: envios-${{ steps.cfg.outputs.fecha_arg }}-${{ steps.cfg.outputs.modo }}-${{ steps.cfg.outputs.turno }}-${{ github.run_id }}-${{ github.run_attempt }}
