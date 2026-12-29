@@ -269,7 +269,7 @@ foreach ($t in $Tipos) {
 
             $prefijoEjemplo = if ($Datos.es_ejemplo -eq $true) { "[BORRADOR CON DATOS DE EJEMPLO - VERIFICAR ANTES DE PUBLICAR]$NL$NL" } else { "" }
             $copy = "$prefijoEjemplo$EFire ATRASADOS Y FAVORITOS $ChMiddle $($Datos.etiqueta_fecha)$NL$NL" +
-                    "M$($ChAacute)s atrasados:$NL" + ($copyA -join $NL) + "$NL$NL" +
+                    "M$($ChAacute)s atrasados (Provincia):$NL" + ($copyA -join $NL) + "$NL$NL" +
                     "Favoritos del barrio:$NL" + ($copyF -join $NL) + "$NL$NL" +
                     "$($ChOpenQ)Cu$($ChAacute)l es tu p$($ChAacute)lpito para hoy? $($ChOpenE)Contanos en los comentarios!$NL" +
                     "$($Datos.atrasados_y_favoritos.nota_pie)$NL" +
