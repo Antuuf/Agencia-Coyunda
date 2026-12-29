@@ -38,14 +38,14 @@ Con **[cron-job.org](https://cron-job.org)** (100% gratis) los trabajos se dispa
 
 | Nombre | Horario (ART) | Días | Body JSON |
 |---|---|---|---|
-| Mañana (1 vez/día) | `08:30` | Todos | `{"ref":"main","inputs":{"modo":"manana","turno":"ultimo","automatico":true}}` |
+| Mañana (1 vez/día) | `06:00` | Todos | `{"ref":"main","inputs":{"modo":"manana","turno":"ultimo","automatico":true}}` |
 | La Previa | `10:35` (opc. +10: `10:45`, `10:55`, `11:05`) | Lun a Sáb | `{"ref":"main","inputs":{"modo":"resultados","turno":"Previa","automatico":true}}` |
 | La Primera | `12:25` (opc. +10: `12:35`, `12:45`, `12:55`) | Lun a Sáb | `{"ref":"main","inputs":{"modo":"resultados","turno":"Primera","automatico":true}}` |
 | Matutina | `15:25` (opc. +10: `15:35`, `15:45`, `15:55`) | Lun a Sáb | `{"ref":"main","inputs":{"modo":"resultados","turno":"Matutina","automatico":true}}` |
 | Vespertina | `18:25` (opc. +10: `18:35`, `18:45`, `18:55`) | Lun a Sáb | `{"ref":"main","inputs":{"modo":"resultados","turno":"Vespertina","automatico":true}}` |
 | Nocturna | `21:30` (opc. +10: `21:40`, `21:50`, `22:00`) | Lun a Sáb | `{"ref":"main","inputs":{"modo":"resultados","turno":"Nocturna","automatico":true}}` |
 
-> Como el JSON lleva `"automatico": true`, si agregás reintentos +10/+20/+30 min **no se duplica nada** y solo reenvía si apareció una quiniela nueva. Y la corrida de las `08:30` sigue bloqueada a **1 sola vez por día**.
+> Como el JSON lleva `"automatico": true`, si agregás reintentos +10/+20/+30 min **no se duplica nada** y solo reenvía si apareció una quiniela nueva. Y la corrida de las `06:00` sigue bloqueada a **1 sola vez por día**.
 
 ---
 

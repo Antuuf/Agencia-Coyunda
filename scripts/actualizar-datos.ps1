@@ -329,6 +329,7 @@ if ($PreservarResultadosTotal) {
 
 # Fetch atrasados reales (Provincia)
 $AtrasadosActuales = $Datos.atrasados_y_favoritos.atrasados
+$AtrasadosOk = $false
 try {
     $htmlAtr = Fetch-Page "$Base/quiniela/buenos-aires/atrasados"
     $rows = [regex]::Matches($htmlAtr, '<tr[^>]*>.*?</tr>', 'Singleline')
@@ -346,6 +347,7 @@ try {
     }
     if ($parsedAtr.Count -ge 4) {
         $AtrasadosActuales = $parsedAtr
+        $AtrasadosOk = $true
         Write-Output "  [OK] Atrasados Provincia actualizados: $(($parsedAtr | ForEach-Object { $_.numero }) -join ', ')"
     }
 } catch {
@@ -497,9 +499,13 @@ if ($MismaFecha -and $Datos.efemeride -and ($Datos.efemeride.manual -eq $true)) 
 }
 
 # Build updated JSON object
+# Before 10:15 AM no quiniela has drawn yet, so real atrasados/pozos count as live data (not "ejemplo")
+$AlgunPozoOk = ($QuiniPozo -ne "Consultar") -or ($LotoPozo -ne "Consultar") -or ($TkPozo -ne "Consultar")
+$HayDatosReales = $AlgunResultado -or $AtrasadosOk -or $AlgunPozoOk
+
 $Actualizado = [ordered]@{
     _nota           = "Actualizado automaticamente desde numerosenvivo.com.ar y jugandoonline.com.ar ($($Now.ToString('yyyy-MM-dd HH:mm:ss')) ART). Favoritos editables a mano; agrega `"manual`": true dentro de efemeride para fijarla."
-    es_ejemplo      = (-not $AlgunResultado)
+    es_ejemplo      = (-not $HayDatosReales)
     fecha           = $FechaIso
     actualizado_art = $Now.ToString("yyyy-MM-dd HH:mm:ss")
     etiqueta_fecha  = $FechaEtiqueta

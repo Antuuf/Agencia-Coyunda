@@ -3,8 +3,8 @@ name: Enviar placas a Telegram
 on:
   schedule:
     # Horarios en UTC (Argentina = UTC-3, sin horario de verano)
-    # 08:30 ART todos los dias -> Efemeride + Atrasados + Pozos
-    - cron: '30 11 * * *'
+    # 06:00 ART todos los dias -> Efemeride + Atrasados + Pozos
+    - cron: '0 9 * * *'
 
     # La Previa (10:15 hs ART) -> revisa 10:35, 10:45, 10:55 y 11:05 ART (lun a sab)
     - cron: '35,45,55 13 * * 1-6'
@@ -120,16 +120,16 @@ jobs:
                   }
                 }
               } elseif ($modo -eq "manana") {
-                if ($minOfDay -lt (7*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
+                if ($minOfDay -lt (5*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
               }
             }
           } else {
             $soloPub = "true"
             $sched = "${{ github.event.schedule }}"
             switch ($sched) {
-              "30 11 * * *"         {
+              "0 9 * * *"           {
                 $modo = "manana"; $turno = "ultimo"
-                if ($minOfDay -lt (7*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
+                if ($minOfDay -lt (5*60 + 30) -or $minOfDay -gt (11*60 + 30)) { $fueraVentana = "true" }
               }
 
               "35,45,55 13 * * 1-6" {

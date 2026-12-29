@@ -88,7 +88,7 @@ flowchart LR
 
 | Horario (ART) | Días | Reintentos (+10 min) | Salida |
 |---|---|---|---|
-| **08:30 hs** | Todos los días | — | Efeméride + Atrasados/Favoritos + Pozos |
+| **06:00 hs** | Todos los días | — | Efeméride + Atrasados/Favoritos + Pozos |
 | **10:35 hs** | Lun a Sáb | 10:45 · 10:55 · 11:05 | Resultados **La Previa** (5 quinielas) |
 | **12:25 hs** | Lun a Sáb | 12:35 · 12:45 · 12:55 | Resultados **La Primera** (5 quinielas) |
 | **15:25 hs** | Lun a Sáb | 15:35 · 15:45 · 15:55 | Resultados **Matutina** (6 quinielas; 5 los sáb) |
